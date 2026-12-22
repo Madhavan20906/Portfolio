@@ -10,7 +10,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const root = $('#map'), wiring = $('[data-wiring]'), svg = $('.wires'), box = $('[data-ask]'), out = $('[data-hits]'), head = $('[data-answer]'), stats = $('[data-stats]'), share = $('[data-share]'), role = $('[data-role]');
 const skills = $$('[data-uses]', root), nodes = $$('[data-node]', root), examples = $$('[data-example]', root);
 const nodeOf = Object.fromEntries(nodes.map((n) => [n.dataset.node, n]));
-const label = (id) => nodeOf[id]?.firstElementChild.textContent ?? { recognition: 'Recognition', education: 'Education' }[id];
+const label = (id) => nodeOf[id]?.textContent ?? { recognition: 'Recognition', education: 'Education' }[id];
 const uses = (s) => s.dataset.uses.split(',').filter(Boolean);
 const search = index(docs);
 
@@ -87,7 +87,7 @@ function answer(text) {
     $('.hit__rank', cards[h.i]).textContent = `Keyword ${h.kw || 'none'}, fuzzy ${h.fz || 'none'}, fused ${h.score.toFixed(4)}`;
   });
   place(best.map((h) => cards[h.i]));
-  head.textContent = best.length ? 'Best evidence' : 'Nothing on my résumé matches that';
+  head.textContent = best.length ? 'Best evidence' : 'Nothing in my work matches that';
   stats.textContent = best.length ? `${hits.length} of ${docs.length} statements matched` : 'Try a skill, a project or a problem you need solved.';
   const ids = new Set(best.map((h) => docs[h.i].p));
   // no tool named in the question: show what the best match is built with
@@ -109,14 +109,14 @@ function job(text) {
     return li;
   }), 'fit--yes'));
   if (listed.length) rows.push(group('On my résumé, no project here', listed.map((t) => el('li', '', t)), 'fit--some'));
-  if (missing.length) rows.push(group('Not on my résumé', missing.map((t) => el('li', '', t)), 'fit--no'));
+  if (missing.length) rows.push(group('Not in my work yet', missing.map((t) => el('li', '', t)), 'fit--no'));
   place(rows);
   if (found.length) {
     const body = `Hi Madhavan,\n\nI compared our role with your portfolio. It matched: ${found.join(', ')}.\n\n`;
     role.href = `mailto:madhavan20906@gmail.com?subject=${encodeURIComponent('A role that matches your portfolio')}&body=${encodeURIComponent(body)}`;
     role.hidden = false;
   }
-  head.textContent = total ? `${found.length} of ${total} named tools are on my résumé` : 'No tools I recognise in that text';
+  head.textContent = total ? `${found.length} of ${total} named skills are in my work` : 'No skills I recognise in that text';
   stats.textContent = 'Compared in your browser. The text you paste is not sent anywhere.';
   light({ skills: new Set(shown), nodes: new Set(shown.flatMap(uses)) });
 }
@@ -145,19 +145,24 @@ share.addEventListener('click', async () => {
   setTimeout(() => { share.textContent = 'Copy link to this answer'; }, 1600);
 });
 
+// every statement on file for some projects, unranked
+function file(ids, title) {
+  const mine = docs.map((d, i) => i).filter((i) => ids.includes(docs[i].p));
+  mine.forEach((i) => { mark($('.hit__text', cards[i]), docs[i].t, new Set()); $('.hit__rank', cards[i]).textContent = ''; });
+  place(mine.map((i) => cards[i]));
+  head.textContent = title;
+  stats.textContent = `${mine.length} ${mine.length === 1 ? 'statement' : 'statements'} on file. Open the project to run it.`;
+}
+
 // hover previews a path, click asks about it
 const preview = (n, s) => { n.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paint(s()); }); n.addEventListener('pointerleave', () => paint(state)); };
-skills.forEach((s) => { preview(s, () => ofSkill(s)); s.addEventListener('click', () => { ask(s.textContent); light(ofSkill(s)); }); });
+skills.forEach((s) => { preview(s, () => ofSkill(s)); s.addEventListener('click', () => { ask(s.textContent); if (!search(s.textContent).hits.length) file(uses(s), `${s.textContent}, used in ${uses(s).map(label).join(', ')}`); light(ofSkill(s)); }); });
 nodes.forEach((n) => {
   const id = n.dataset.node;
   preview(n, () => ofNode(id));
   n.addEventListener('click', () => {
     ask('');
-    const mine = docs.map((d, i) => i).filter((i) => docs[i].p === id);
-    mine.forEach((i) => { mark($('.hit__text', cards[i]), docs[i].t, new Set()); $('.hit__rank', cards[i]).textContent = ''; });
-    place(mine.map((i) => cards[i]));
-    head.textContent = label(id);
-    stats.textContent = `${mine.length} ${mine.length === 1 ? 'statement' : 'statements'} on file. Open the project to run it.`;
+    file([id], label(id));
     light(ofNode(id));
   });
 });

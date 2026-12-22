@@ -5,6 +5,16 @@ const cv = (p, t) => ({ p, t, src: 'Résumé', href: PDF });
 const md = (p, t, name, repo) => ({ p, t, src: `${name} README`, href: readme(repo) });
 
 export const docs = [
+  md('raftkv', 'A fault-tolerant key-value store in Go, replicated with Raft. Every node is its own process, nodes talk over gRPC, state lives in an fsynced write-ahead log with snapshots, and the whole thing is tested for linearizability', 'RaftKV', 'RaftKV'),
+  md('raftkv', 'Survives real crashes: 5 runs of 60 s on 5 nodes under kill -9, network partitions and full disks, 649,134 operations, 0 linearizability violations.', 'RaftKV', 'RaftKV'),
+  md('raftkv', 'Deterministic simulator with crashes, partitions, message loss and reordering: 30,000 seeds, 0 failures.', 'RaftKV', 'RaftKV'),
+  md('lsmdb', 'An embedded key-value storage engine: a log-structured merge tree with a write-ahead log, a skip-list memtable, immutable SSTables, background leveled compaction, MVCC snapshots, and a C ABI. Written from scratch in Rust.', 'LSMDB', 'LSMDB'),
+  md('lsmdb', 'Crash safety is proven by fault-injection tests that drop unsynced data on a simulated power cut. Removing any one of its seven fsyncs is caught by the tests.', 'LSMDB', 'LSMDB'),
+  md('tinyserve', 'A small LLM inference engine written from scratch in Python, PyTorch and Triton: a paged KV cache, continuous batching with chunked prefill and preemption, Triton kernels, speculative decoding and an OpenAI-compatible server.', 'tinyserve', 'tinyserve'),
+  md('tinyserve', 'KV cache memory waste falls from 61.65% with one slab per sequence to 0.94% with paged blocks of 16.', 'tinyserve', 'tinyserve'),
+  md('verity', 'Checks every reference in an essay against Crossref, OpenAlex and Semantic Scholar, checks retraction notices, and judges whether the source supports the sentence that cites it.', 'Verity', 'Verity'),
+  md('tandem', 'Measured 285 tasks on a mid-range laptop to decide which run on the device with Gemini Nano and which go to the cloud.', 'Tandem', 'Tandem'),
+  md('tandem', 'A privacy guard redacts Indian identifiers before any cloud call. Adversarial leaks fell from 108 to 2 on a 263-case corpus.', 'Tandem', 'Tandem'),
   cv('sentinelmesh', 'Built a governance runtime where access is decided in deterministic code, never by the LLM: 11 API routes, 3 scoped sub-agents and a read-only counterfactual "Policy Twin".'),
   cv('sentinelmesh', 'Achieved zero unauthorized approvals across 50,000 randomized access attempts and 600 adversarial route-level attacks.'),
   cv('sentinelmesh', 'Engineered bounded recovery (20s timeout, 2 retries) that returned schema-valid output in 6,000 of 6,000 fault-injected calls.'),
@@ -32,6 +42,8 @@ export const docs = [
 
 // How each résumé skill is written in the wild. Keys match the labels in the map.
 export const patterns = {
+  Go: /\bgolang\b|\bGo\b(?=[,.;/)]| (and|or|developer|services))/, Rust: /\brust\b/i, gRPC: /\bgrpc\b/i, Triton: /\btriton\b/i,
+  'Distributed systems': /distributed (systems?|databases?|computing)|\bconsensus\b|\braft\b/i, 'Storage engines': /storage engines?|\blsm\b|rocksdb|leveldb/i, 'LLM serving': /\bvllm\b|(llm|model) (serving|inference)|inference (engine|optimi[sz]ation)|kv[- ]cache/i,
   'Google ADK': /\bgoogle adk\b|agent development kit|\badk\b/i, LangGraph: /lang\s?graph|langchain/i, 'AWS Strands': /\bstrands\b/i,
   'Hybrid RAG': /\brag\b|retrieval[- ]augmented|vector (db|database|search|store)|qdrant|\bbm25\b|hybrid (search|retrieval)|semantic search/i,
   WebMCP: /\b(web)?mcp\b|model context protocol/i, Gemini: /\bgemini\b/i, Groq: /\bgroq\b/i, 'AWS Bedrock': /\bbedrock\b/i,
@@ -44,10 +56,10 @@ export const patterns = {
   FAISS: /\bfaiss\b/i, TensorFlow: /tensorflow/i, MediaPipe: /mediapipe/i, Java: /\bjava\b/i, 'React Native': /react native/i, MySQL: /\bmysql\b/i, 'AWS EC2, S3, Lambda': /\baws\b|\bec2\b|\bs3\b|\blambda\b/i,
 };
 
-// Common asks that are not on the résumé, so a pasted job description gets a straight answer.
+// Common asks that are not in my work, so a pasted job description gets a straight answer.
 export const absent = {
-  Go: /\bgolang\b|\bGo\b(?=[,.;/)]| (and|or|developer|services))/, Rust: /\brust\b/i, 'C#': /c#|\.net\b/i, Scala: /\bscala\b/i, Ruby: /\bruby\b/i, PHP: /\bphp\b/i, Swift: /\bswift\b/i, R: /\bR\b(?=[,.;/)]| (and|or|programming))/,
+  'C#': /c#|\.net\b/i, Scala: /\bscala\b/i, Ruby: /\bruby\b/i, PHP: /\bphp\b/i, Swift: /\bswift\b/i, R: /\bR\b(?=[,.;/)]| (and|or|programming))/,
   Spark: /\b(py)?spark\b/i, Kafka: /\bkafka\b/i, Airflow: /\bairflow\b/i, Databricks: /databricks/i, Snowflake: /snowflake/i, dbt: /\bdbt\b/i, Redis: /\bredis\b/i, Elasticsearch: /elastic\s?search/i,
-  Terraform: /terraform/i, Azure: /\bazure\b/i, SageMaker: /sagemaker/i, 'Vertex AI': /vertex ai/i, Kubeflow: /kubeflow/i, Ray: /\bRay\b/, CUDA: /\bcuda\b/i, JAX: /\bjax\b/i, Triton: /\btriton\b/i,
+  Terraform: /terraform/i, Azure: /\bazure\b/i, SageMaker: /sagemaker/i, 'Vertex AI': /vertex ai/i, Kubeflow: /kubeflow/i, Ray: /\bRay\b/, CUDA: /\bcuda\b/i, JAX: /\bjax\b/i,
   'Hugging Face': /hugging\s?face/i, LlamaIndex: /llama\s?index/i, CrewAI: /crew\s?ai/i, AutoGen: /\bautogen\b/i, 'OpenAI API': /openai/i, 'Vue.js': /\bvue(\.?js)?\b/i, Svelte: /svelte/i, GraphQL: /graphql/i, Django: /django/i, 'Spring Boot': /spring( boot)?\b/i, Tableau: /tableau/i, 'Power BI': /power\s?bi/i, 'Computer vision': /computer vision/i,
 };

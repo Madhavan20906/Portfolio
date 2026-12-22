@@ -10,14 +10,13 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // --- reading progress + bar rule: tells you where you are in a long page ---
 const bar = $('.bar');
-const progress = $('.progress');
 let ticking = false;
 function onScroll() {
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(() => {
     const h = document.documentElement.scrollHeight - innerHeight;
-    progress.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0);
+    bar.style.setProperty('--p', h > 0 ? Math.min(scrollY / h, 1).toFixed(4) : 0);
     bar.classList.toggle('is-scrolled', scrollY > 8);
     checkInstruments(); // hoisted; runs after the module has finished evaluating
     ticking = false;
@@ -82,10 +81,9 @@ const dlg = $('[data-palette]');
 const q = $('[data-palette-q]');
 const list = $('[data-palette-list]');
 const targets = [
-  ['Try the access policy', 'gate', 'demo'], ['SentinelMesh', 'sentinelmesh', 'project'], ['Grant Guardian', 'grant-guardian', 'project'],
-  ['ProofPilot', 'proofpilot', 'project'], ['Enterprise AI OS Copilot', 'copilot', 'project'], ['AIMLP', 'aimlp', 'internship'],
-  ['Hybrid voice assistant', 'voice', 'internship'], ['StockBot', 'stockbot', 'internship'], ['Experience', 'experience', 'section'],
-  ['Evidence map', 'map', 'section'], ['Recognition', 'recognition', 'section'], ['Contact', 'contact', 'section'],
+...$$('.bench').map((p) => [$('.row__name', p).textContent, p.id, 'project']),
+  ['Experience', 'experience', 'section'],
+  ['Match a job', 'map', 'section'], ['Recognition', 'recognition', 'section'], ['Contact', 'contact', 'section'],
   ['Resume (PDF)', '/resume/Madhavan-P-Resume.pdf', 'file'], ['GitHub profile', 'https://github.com/Madhavan20906', 'link'],
   ['Copy email address', () => $('[data-copy]').click(), 'action'], ['Keyboard shortcuts', () => $('[data-keys]').showModal(), 'action'],
   ...$$('#map [data-uses]').map((b) => [b.textContent, () => { ask(b.textContent); $('#map').scrollIntoView(); }, 'skill']),
@@ -94,7 +92,7 @@ shortcuts();
 let active = 0;
 function renderPalette() {
   const term = q.value.trim();
-  const hits = term ? targets.map((t) => [fuzzy(term, t[0]), t]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).map(([, t]) => t) : targets.slice(0, 15);
+  const hits = term ? targets.map((t) => [fuzzy(term, t[0]), t]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).map(([, t]) => t) : targets.slice(0, 20);
   active = Math.min(active, Math.max(hits.length - 1, 0));
   list.replaceChildren(...hits.map(([t, href, kind], i) => {
     const li = document.createElement('li');
@@ -132,12 +130,12 @@ q.addEventListener('keydown', (e) => {
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
 // --- instruments load on approach ---
-const demos = { gate: 'gate', guardian: 'guardian', 'proofpilot-lab': 'proofpilot', 'rrf-lab': 'rrf', 'drift-lab': 'drift', 'voice-lab': 'voice', 'stock-lab': 'stock' };
+const demos = { 'raft-lab': 'raft', 'plug-lab': 'plug', 'pack-lab': 'pack', 'cite-lab': 'cite', 'smuggle-lab': 'smuggle', gate: 'gate', guardian: 'guardian', 'proofpilot-lab': 'proofpilot', 'rrf-lab': 'rrf', 'drift-lab': 'drift', 'voice-lab': 'voice', 'stock-lab': 'stock' };
 const started = new Set();
 function start(el) {
   if (started.has(el.id)) return;
   started.add(el.id);
-  import(`./demos/${demos[el.id]}.js`).then((m) => { m.default(el); realign(); }).catch((err) => {
+  import(`./demos/${demos[el.id]}.js`).then(async (m) => { await m.default(el); realign(); }).catch((err) => {
     const note = document.createElement('p');
     note.className = 'instrument__note';
     note.textContent = 'This instrument failed to load. Reload the page to try again.';
@@ -165,3 +163,8 @@ addEventListener('hashchange', () => { anchorHeld = true; checkInstruments(); })
 ['wheel', 'touchstart', 'pointerdown'].forEach((t) => addEventListener(t, () => { anchorHeld = false; }, { passive: true }));
 addEventListener('keydown', (e) => { if (!e.ctrlKey && !e.metaKey && e.key !== 'Enter') anchorHeld = false; });
 
+
+// --- the name in the hero starts once the page has settled ---
+const idle = window.requestIdleCallback ?? ((f) => setTimeout(f, 300));
+idle(() => import('./hero.js').then((m) => m.startHero()), { timeout: 1500 });
+import('./dots.js').then((m) => m.default($('[data-dots]'), $$('[data-dot]')));
