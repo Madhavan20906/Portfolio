@@ -37,6 +37,7 @@ function follow() {
   const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
   const p = target && target.closest('.bench');
   if (!p) return;
+  p.classList.remove('is-out'); p.closest('.group').classList.remove('is-out');
   if (!p.classList.contains('is-open')) show(p);
   target.scrollIntoView();
 }
@@ -46,16 +47,16 @@ addEventListener('hashchange', follow);
 addEventListener('load', () => requestAnimationFrame(follow)); // after the browser's own jump to the fragment
 document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]:not([data-row])'); if (a && a.hash === location.hash) follow(); });
 
-export function shortcuts() {
+export function shortcuts(breakPage) {
   const sheet = $('[data-keys]'), enabled = $('[data-keys-on]');
   enabled.checked = store.get('keys') !== 'off';
   enabled.addEventListener('change', () => store.set('keys', enabled.checked ? 'on' : 'off'));
   $$('[data-keys-open]').forEach((b) => b.addEventListener('click', () => sheet.showModal()));
   sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
-  const go = (d) => { const p = projects[(current + d + projects.length) % projects.length]; history.replaceState(null, '', `#${p.id}`); show(p); p.scrollIntoView({ behavior: 'instant' }); rowOf(p).focus({ preventScroll: true }); };
+  const go = (d) => { let i = current; do i = (i + d + projects.length) % projects.length; while (projects[i].classList.contains('is-out')); const p = projects[i]; history.replaceState(null, '', `#${p.id}`); show(p); p.scrollIntoView({ behavior: 'instant' }); rowOf(p).focus({ preventScroll: true }); };
   addEventListener('keydown', (e) => {
     if (!enabled.checked || e.ctrlKey || e.metaKey || e.altKey || $('dialog[open]') || e.target.closest('input, textarea, select')) return;
-    const act = { j: () => go(1), k: () => go(-1), '/': () => { $('#map').scrollIntoView(); $('[data-ask]').focus({ preventScroll: true }); $('[data-ask]').select(); }, '?': () => sheet.showModal() }[e.key];
+    const act = { b: breakPage, j: () => go(1), k: () => go(-1), '/': () => { $('#map').scrollIntoView(); $('[data-ask]').focus({ preventScroll: true }); $('[data-ask]').select(); }, '?': () => sheet.showModal() }[e.key];
     if (act) { e.preventDefault(); act(); }
   });
 }

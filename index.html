@@ -35,6 +35,7 @@
     <a class="bar__name" href="#top">Madhavan P</a>
     <nav aria-label="Sections">
       <ul class="bar__nav">
+        <li class="hide-sm"><a href="#about">About</a></li>
         <li class="hide-sm"><a href="#work">Projects</a></li>
         <li class="hide-sm"><a href="#map">Match a job</a></li>
         <li class="hide-sm"><a href="#experience">Experience</a></li>
@@ -69,33 +70,58 @@
         <a class="hero__link" href="https://www.linkedin.com/in/madhavan20906" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in new tab)</span></a>
       </div>
     </div>
-    <div class="hero__live js-only"><p class="hero__say" data-say aria-live="polite"></p><p class="hero__stat" data-stat></p><button type="button" class="btn btn--sm" data-blackout>Crash five at once</button></div>
+    <div class="hero__live js-only"><p class="hero__say" data-say aria-live="polite"></p><p class="hero__stat" data-stat></p><div class="lab__row"><button type="button" class="btn btn--sm" data-blackout>Crash five at once</button><button type="button" class="btn btn--sm" data-break aria-pressed="false">Break this whole page</button></div></div>
   </div>
+</section>
+
+<section id="about" class="wrap about" aria-labelledby="about-title">
+  <div class="about__main">
+    <h2 id="about-title">How long have you got?</h2>
+    <div class="dial js-only"><input type="range" min="1" max="3" value="2" step="1" aria-label="How much of my profile to read" data-dial list="dial-stops"><div class="dial__stops" aria-hidden="true"><button type="button" tabindex="-1" data-stop="1">10 seconds</button><button type="button" tabindex="-1" data-stop="2">30 seconds</button><button type="button" tabindex="-1" data-stop="3">One minute</button></div></div>
+    <div class="bio" data-bio>
+      <p><span data-level="1">I'm an AI engineer and third-year computer science student. I build systems from scratch, then attack them to find out where they break. </span><span data-level="2">I've written a replicated database in Go (<a class="tag" style="--c:var(--raftkv)" href="#raftkv">RaftKV</a>), a storage engine in Rust (<a class="tag" style="--c:var(--lsmdb)" href="#lsmdb">LSMDB</a>) and an LLM inference engine in PyTorch and Triton (<a class="tag" style="--c:var(--tinyserve)" href="#tinyserve">tinyserve</a>). </span><span data-level="3">RaftKV survived 30,000 simulated disasters without losing a write. I deleted LSMDB's seven flush calls one at a time, and its tests caught every one. tinyserve cut wasted cache memory from 62% to under 1%. </span></p>
+      <p><span data-level="2">I also build AI agents that can't overstep: in <a class="tag" style="--c:var(--sentinelmesh)" href="#sentinelmesh">SentinelMesh</a> and <a class="tag" style="--c:var(--proofpilot)" href="#proofpilot">ProofPilot</a>, access is decided by code and changes wait for a person. </span><span data-level="3"><a class="tag" style="--c:var(--verity)" href="#verity">Verity</a> catches citations that chatbots invent, and <a class="tag" style="--c:var(--tandem)" href="#tandem">Tandem</a> decides what an AI app can keep on the user's own device. </span></p>
+      <p><span data-level="2">I've done two internships: AI at AGG Technology and full stack at Big Bang Boom Solutions. </span><span data-level="3">At AGG I built <a class="tag" style="--c:var(--aimlp)" href="#aimlp">AIMLP</a> and <a class="tag" style="--c:var(--stockbot)" href="#stockbot">StockBot</a>, and fixed a bug where a model with 45% of its inputs drifting was still rated Good. At Big Bang Boom I built an <a class="tag" style="--c:var(--voice)" href="#voice">Android assistant</a> that keeps answering with no signal. </span></p>
+      <p><span data-level="3">I'm a LeetCode Knight with a peak rating of 1914 and more than 4,100 problems solved across four sites. If I haven't measured something, this page says so. </span><span data-level="1">I'm looking for ML systems, infrastructure and applied AI roles. </span></p>
+    </div>
+    <p class="about__foot js-only"><button type="button" class="btn btn--sm" data-copy-bio>Copy this summary</button><span data-words></span></p>
+  </div>
+  <dl class="facts">
+    <div><dt>Looking for</dt><dd>ML systems, infrastructure and applied AI roles</dd></div>
+    <div><dt>Studying</dt><dd>B.E. Computer Science and Engineering, Chennai Institute of Technology, 2024 to 2028</dd></div>
+    <div><dt>CGPA</dt><dd>8.39</dd></div>
+    <div><dt>Internships</dt><dd>AI at AGG Technology, 2026. Full stack at Big Bang Boom Solutions, 2025.</dd></div>
+    <div><dt>Writes</dt><dd>Python, Go, Rust, TypeScript, Kotlin, C++, Java</dd></div>
+    <div><dt>Award</dt><dd>Special Mention, OneAquaHealth IEEE Global Hackathon 2026</dd></div>
+  </dl>
 </section>
 
 <section id="work" aria-labelledby="work-title">
   <header class="wrap" id="work-top"><div class="section-head">
     <h2 id="work-title">Twelve projects. Open one and try to break it.</h2>
-    <p>Every panel runs the project's own code, its own rules or its published data. Open any result to see where it comes from.</p></div>
+    <p>Each one opens on its most important result, as something you can play with. Every number links to its source, and every project to its repo.</p></div>
+    <div class="roles js-only" role="group" aria-label="Filter projects by role"><span>I'm hiring for</span><button type="button" class="chip" data-kind="all" aria-pressed="true">Everything</button><button type="button" class="chip" data-kind="systems" aria-pressed="false">Systems</button><button type="button" class="chip" data-kind="ml" aria-pressed="false">ML infrastructure</button><button type="button" class="chip" data-kind="agents" aria-pressed="false">AI agents</button><button type="button" class="chip" data-kind="web" aria-pressed="false">Full stack</button><button type="button" class="chip" data-kind="device" aria-pressed="false">On-device</button><output data-kind-count></output></div>
   </header>
   <div class="group"><h3 class="wrap group__name">Systems</h3>
-  <article id="raftkv" class="bench" style="--c:#B7A2FF" aria-labelledby="raftkv-title">
-    <h4 class="row" id="raftkv-title"><a class="wrap row__in" href="#raftkv" data-row aria-controls="raftkv-body">
-      <span class="row__name">RaftKV</span><span class="row__line">A replicated database that keeps running when machines die</span><span class="row__num"><b>0</b> <span>writes lost in 30,000 simulated disasters</span></span><span class="row__tag">Go</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="raftkv" class="bench" data-roles="systems" style="--c:#B7A2FF" aria-labelledby="raftkv-title">
+    <div class="row"><h4 id="raftkv-title"><a class="wrap row__in" href="#raftkv" data-row aria-controls="raftkv-body">
+      <span class="row__name">RaftKV</span><span class="row__line">A replicated database that keeps running when machines die</span><span class="row__num"><b>0</b> <span>writes lost in 30,000 simulated disasters</span></span><span class="row__tag">Go</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/RaftKV" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">RaftKV on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="raftkv-body"><div class="wrap bench__in">
     <header class="bench__head">
       <p class="bench__deck">A key-value database replicated with Raft, written from scratch in Go. Every node is its own process, and every promise is on disk before it is made.</p>
-      <ul class="links"><li><a href="https://github.com/Madhavan20906/RaftKV" target="_blank" rel="noopener">Source on GitHub<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://github.com/Madhavan20906/RaftKV/blob/main/docs/writeup.md" target="_blank" rel="noopener">Write-up<span class="sr"> (opens in new tab)</span></a></li></ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/RaftKV" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: RaftKV on GitHub (opens in new tab)</span></a></li><li><a href="https://github.com/Madhavan20906/RaftKV/blob/main/docs/writeup.md" target="_blank" rel="noopener">Write-up<span class="sr"> (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-raftkv" aria-label="RaftKV: 375 ms">
+      <div class="exhibit__claim"><p class="exhibit__num">375 ms</p><p>to elect a new leader after the old one is killed. That is the median of 20 real kills. Are you faster?</p><p class="ex__small"><a href="https://github.com/Madhavan20906/RaftKV#results" target="_blank" rel="noopener">See the source<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="raftkv"></div>
+    </section>
+    <ol class="tiles" aria-label="Results for RaftKV. Open one for its source."><li><details><summary><b>0</b><span>Failures in 30,000 simulated disasters</span></summary><div class="proof"><blockquote>30,000 seeds, 0 failures</blockquote><p>Source: <a href="https://github.com/Madhavan20906/RaftKV#testing" target="_blank" rel="noopener">RaftKV README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>0</b><span>Violations in 649,134 operations under real crashes</span></summary><div class="proof"><blockquote>5 runs × 60 s on 5 nodes, 649,134 operations, 0 linearizability violations</blockquote><p>Source: <a href="https://github.com/Madhavan20906/RaftKV#testing" target="_blank" rel="noopener">RaftKV README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>14,687 /s</b><span>Writes on 3 nodes, one 4-vCPU machine</span></summary><div class="proof"><blockquote>14,687 ops/s, p50 3.1 ms, p99 17.6 ms</blockquote><p>All nodes and the load generator share one machine, so this shows relative effects better than absolute capacity.</p><p>Source: <a href="https://github.com/Madhavan20906/RaftKV#results" target="_blank" rel="noopener">RaftKV README<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>The problem</dt><dd>Machines crash, networks split and disks fill up. A database has to survive all three without losing a write or letting two nodes disagree.</dd></div>
         <div><dt>What I built</dt><dd>Elections, log replication, snapshots, linearizable reads and exactly-once writes over gRPC. A deterministic simulator replays any failure from its seed, and a chaos runner attacks real processes with <code>kill -9</code>, network splits and full disks.</dd></div>
       </dl>
-      <div class="receipt">
-        <p class="receipt__head"><strong>Measured</strong><span>RaftKV. Open a line for its source.</span></p>
-        <ol><li><details><summary><span>Failures in 30,000 simulated disasters</span><b>0</b></summary><div class="proof"><blockquote>30,000 seeds, 0 failures</blockquote><p>Source: <a href="https://github.com/Madhavan20906/RaftKV#testing" target="_blank" rel="noopener">RaftKV README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Violations in 649,134 operations under real crashes</span><b>0</b></summary><div class="proof"><blockquote>5 runs × 60 s on 5 nodes, 649,134 operations, 0 linearizability violations</blockquote><p>Source: <a href="https://github.com/Madhavan20906/RaftKV#testing" target="_blank" rel="noopener">RaftKV README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>New leader after kill -9, median</span><b>375 ms</b></summary><div class="proof"><blockquote>new leader p50 375 ms; first successful write p50 525 ms, max 726 ms</blockquote><p>Source: <a href="https://github.com/Madhavan20906/RaftKV#results" target="_blank" rel="noopener">RaftKV README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Writes on 3 nodes, one 4-vCPU machine</span><b>14,687 /s</b></summary><div class="proof"><blockquote>14,687 ops/s, p50 3.1 ms, p99 17.6 ms</blockquote><p>All nodes and the load generator share one machine, so this shows relative effects better than absolute capacity.</p><p>Source: <a href="https://github.com/Madhavan20906/RaftKV#results" target="_blank" rel="noopener">RaftKV README<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
-      </div>
     </div>
     <div class="bench__lab"><div class="instrument" id="raft-lab">
       <p class="instrument__plate">A live cluster <span>RaftKV's own Raft code, about ten times slower than real life</span></p>
@@ -125,23 +151,25 @@ r.log.committed = q
     </footer>
     </div></div>
   </article>
-  <article id="lsmdb" class="bench" style="--c:#FF7A66" aria-labelledby="lsmdb-title">
-    <h4 class="row" id="lsmdb-title"><a class="wrap row__in" href="#lsmdb" data-row aria-controls="lsmdb-body">
-      <span class="row__name">LSMDB</span><span class="row__line">A storage engine that keeps its promises when the power fails</span><span class="row__num"><b>7 of 7</b> <span>deliberate sabotages caught by its tests</span></span><span class="row__tag">Rust</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="lsmdb" class="bench" data-roles="systems" style="--c:#FF7A66" aria-labelledby="lsmdb-title">
+    <div class="row"><h4 id="lsmdb-title"><a class="wrap row__in" href="#lsmdb" data-row aria-controls="lsmdb-body">
+      <span class="row__name">LSMDB</span><span class="row__line">A storage engine that keeps its promises when the power fails</span><span class="row__num"><b>7 of 7</b> <span>deliberate sabotages caught by its tests</span></span><span class="row__tag">Rust</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/LSMDB" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">LSMDB on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="lsmdb-body"><div class="wrap bench__in">
     <header class="bench__head">
       <p class="bench__deck">An embedded key-value storage engine built the way LevelDB and RocksDB are, in about 4,000 lines of Rust.</p>
-      <ul class="links"><li><a href="https://github.com/Madhavan20906/LSMDB" target="_blank" rel="noopener">Source on GitHub<span class="sr"> (opens in new tab)</span></a></li></ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/LSMDB" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: LSMDB on GitHub (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-lsmdb" aria-label="LSMDB: 7 of 7">
+      <div class="exhibit__claim"><p class="exhibit__num">7 of 7</p><p>flush calls deleted from the engine, one at a time. Its crash tests caught every single one.</p><p class="ex__small"><a href="https://github.com/Madhavan20906/LSMDB#crash-safety" target="_blank" rel="noopener">See the source<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="lsmdb"></div>
+    </section>
+    <ol class="tiles" aria-label="Results for LSMDB. Open one for its source."><li><details><summary><b>10,348 vs 11,680 /s</b><span>Durable writes, against RocksDB</span></summary><div class="proof"><blockquote>fillsync | LSMDB | 10,348</blockquote><p>RocksDB is faster on every write workload in this benchmark.</p><p>Source: <a href="https://github.com/Madhavan20906/LSMDB#benchmarks" target="_blank" rel="noopener">LSMDB README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>467,667 vs 335,901 /s</b><span>Random reads, against RocksDB</span></summary><div class="proof"><blockquote>readrandom | LSMDB | 467,667</blockquote><p>The README is explicit that this is not a claim to be faster than RocksDB: at this size everything fits in memory and LSMDB does far less per operation.</p><p>Source: <a href="https://github.com/Madhavan20906/LSMDB#benchmarks" target="_blank" rel="noopener">LSMDB README<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>The problem</dt><dd>A database that says "saved" and then loses the data in a power cut has lied. Most bugs of this kind never show up in ordinary tests.</dd></div>
         <div><dt>What I built</dt><dd>A log-structured merge tree with a write-ahead log, lock-free reads, bloom filters, background compaction and snapshots. Its tests run on a fake disk that forgets anything not flushed, and cut the power in the middle of operations.</dd></div>
       </dl>
-      <div class="receipt">
-        <p class="receipt__head"><strong>Measured</strong><span>LSMDB. Open a line for its source.</span></p>
-        <ol><li><details><summary><span>fsync calls removed one at a time and caught</span><b>7 of 7</b></summary><div class="proof"><blockquote>removes each fsync in the engine one at a time and reruns the crash suite. Every removal is caught</blockquote><p>Source: <a href="https://github.com/Madhavan20906/LSMDB#crash-safety" target="_blank" rel="noopener">LSMDB README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Durable writes, against RocksDB</span><b>10,348 vs 11,680 /s</b></summary><div class="proof"><blockquote>fillsync | LSMDB | 10,348</blockquote><p>RocksDB is faster on every write workload in this benchmark.</p><p>Source: <a href="https://github.com/Madhavan20906/LSMDB#benchmarks" target="_blank" rel="noopener">LSMDB README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Random reads, against RocksDB</span><b>467,667 vs 335,901 /s</b></summary><div class="proof"><blockquote>readrandom | LSMDB | 467,667</blockquote><p>The README is explicit that this is not a claim to be faster than RocksDB: at this size everything fits in memory and LSMDB does far less per operation.</p><p>Source: <a href="https://github.com/Madhavan20906/LSMDB#benchmarks" target="_blank" rel="noopener">LSMDB README<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
-      </div>
     </div>
     <div class="bench__lab"><div class="instrument" id="plug-lab">
       <p class="instrument__plate">Cut the power <span>recorded from the real engine</span></p>
@@ -166,23 +194,25 @@ r.log.committed = q
     </footer>
     </div></div>
   </article>
-  <article id="tinyserve" class="bench" style="--c:#5FE3A1" aria-labelledby="tinyserve-title">
-    <h4 class="row" id="tinyserve-title"><a class="wrap row__in" href="#tinyserve" data-row aria-controls="tinyserve-body">
-      <span class="row__name">tinyserve</span><span class="row__line">An LLM inference engine written from scratch</span><span class="row__num"><b>0.94%</b> <span>of cache memory wasted, down from 61.65%</span></span><span class="row__tag">PyTorch, Triton</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="tinyserve" class="bench" data-roles="systems ml" style="--c:#5FE3A1" aria-labelledby="tinyserve-title">
+    <div class="row"><h4 id="tinyserve-title"><a class="wrap row__in" href="#tinyserve" data-row aria-controls="tinyserve-body">
+      <span class="row__name">tinyserve</span><span class="row__line">An LLM inference engine written from scratch</span><span class="row__num"><b>0.94%</b> <span>of cache memory wasted, down from 61.65%</span></span><span class="row__tag">PyTorch, Triton</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/tinyserve" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">tinyserve on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="tinyserve-body"><div class="wrap bench__in">
     <header class="bench__head">
       <p class="bench__deck">A small LLM inference engine: paged KV cache, continuous batching, speculative decoding, Triton kernels and an OpenAI-compatible server.</p>
-      <ul class="links"><li><a href="https://github.com/Madhavan20906/tinyserve" target="_blank" rel="noopener">Source on GitHub<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://github.com/Madhavan20906/tinyserve/blob/main/docs/design.md" target="_blank" rel="noopener">Design notes<span class="sr"> (opens in new tab)</span></a></li></ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/tinyserve" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: tinyserve on GitHub (opens in new tab)</span></a></li><li><a href="https://github.com/Madhavan20906/tinyserve/blob/main/docs/design.md" target="_blank" rel="noopener">Design notes<span class="sr"> (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-tinyserve" aria-label="tinyserve: 0.94%">
+      <div class="exhibit__claim"><p class="exhibit__num">0.94%</p><p>of cache memory wasted, down from 61.65%. Squeeze it yourself.</p><p class="ex__small"><a href="https://github.com/Madhavan20906/tinyserve/blob/main/results/kv_waste-n1.json" target="_blank" rel="noopener">See the source<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="tinyserve"></div>
+    </section>
+    <ol class="tiles" aria-label="Results for tinyserve. Open one for its source."><li><details><summary><b>5.04×</b><span>Memory saved with 4 parallel samples</span></summary><div class="proof"><blockquote>paged block 16, 4 samples sharing prompt blocks (copy-on-write) | 3.24% | 1,624,688 | 5.04× less memory</blockquote><p>Source: <a href="https://github.com/Madhavan20906/tinyserve#readme" target="_blank" rel="noopener">tinyserve README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>83 of 83</b><span>Tests passing on CPU</span></summary><div class="proof"><blockquote>83 / 83 tests pass (48 engine, scheduler, parity, speculative and API tests, plus 35 Triton kernel tests</blockquote><p>Source: <a href="https://github.com/Madhavan20906/tinyserve#readme" target="_blank" rel="noopener">tinyserve README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>not measured yet</b><span>GPU speed</span></summary><div class="proof"><blockquote>Nothing here is estimated.</blockquote><p>The GPU benchmarks have not been run, so there is no speed claim.</p><p>Source: <a href="https://github.com/Madhavan20906/tinyserve#readme" target="_blank" rel="noopener">tinyserve README<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>The problem</dt><dd>Serving a language model is mostly a memory problem. Reserving space for the longest possible answer leaves most of an expensive GPU empty.</dd></div>
         <div><dt>What I built</dt><dd>The forward pass, a block-based cache with copy-on-write sharing, a scheduler that swaps or recomputes when memory runs out, and three Triton kernels. With a cache far too small for the load, its output still matches the unconstrained run.</dd></div>
       </dl>
-      <div class="receipt">
-        <p class="receipt__head"><strong>Measured</strong><span>tinyserve. Open a line for its source.</span></p>
-        <ol><li><details><summary><span>Cache memory wasted, before and after</span><b>61.65% / 0.94%</b></summary><div class="proof"><blockquote>naive (contiguous max_model_len slab per sequence) | 61.65% … paged, block 16 | 0.94%</blockquote><p>Source: <a href="https://github.com/Madhavan20906/tinyserve#readme" target="_blank" rel="noopener">tinyserve README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Memory saved with 4 parallel samples</span><b>5.04×</b></summary><div class="proof"><blockquote>paged block 16, 4 samples sharing prompt blocks (copy-on-write) | 3.24% | 1,624,688 | 5.04× less memory</blockquote><p>Source: <a href="https://github.com/Madhavan20906/tinyserve#readme" target="_blank" rel="noopener">tinyserve README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Tests passing on CPU</span><b>83 of 83</b></summary><div class="proof"><blockquote>83 / 83 tests pass (48 engine, scheduler, parity, speculative and API tests, plus 35 Triton kernel tests</blockquote><p>Source: <a href="https://github.com/Madhavan20906/tinyserve#readme" target="_blank" rel="noopener">tinyserve README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>GPU speed</span><b>not measured yet</b></summary><div class="proof"><blockquote>Nothing here is estimated.</blockquote><p>The GPU benchmarks have not been run, so there is no speed claim.</p><p>Source: <a href="https://github.com/Madhavan20906/tinyserve#readme" target="_blank" rel="noopener">tinyserve README<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
-      </div>
     </div>
     <div class="bench__lab"><div class="instrument" id="pack-lab">
       <p class="instrument__plate">Pack the cache <span>the benchmark's own 1,000 requests</span></p>
@@ -209,28 +239,25 @@ r.log.committed = q
   </article>
   </div>
   <div class="group"><h3 class="wrap group__name">AI agents and safety</h3>
-  <article id="sentinelmesh" class="bench" style="--c:#6CC9FF" aria-labelledby="sentinelmesh-title">
-    <h4 class="row" id="sentinelmesh-title"><a class="wrap row__in" href="#sentinelmesh" data-row aria-controls="sentinelmesh-body">
-      <span class="row__name">SentinelMesh</span><span class="row__line">Agent permissions decided in code, never by the model</span><span class="row__num"><b>0</b> <span>unauthorized approvals in 50,000 attempts</span></span><span class="row__tag">Google ADK</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="sentinelmesh" class="bench" data-roles="agents web" style="--c:#6CC9FF" aria-labelledby="sentinelmesh-title">
+    <div class="row"><h4 id="sentinelmesh-title"><a class="wrap row__in" href="#sentinelmesh" data-row aria-controls="sentinelmesh-body">
+      <span class="row__name">SentinelMesh</span><span class="row__line">Agent permissions decided in code, never by the model</span><span class="row__num"><b>0</b> <span>unauthorized approvals in 50,000 attempts</span></span><span class="row__tag">Google ADK</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/SentinelMesh-Governance-Platform" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">SentinelMesh on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="sentinelmesh-body"><div class="wrap bench__in">
     <header class="bench__head">
       <p class="bench__deck">A multi-agent governance runtime where access is decided in deterministic code, never by the LLM.</p>
-      <ul class="links"><li><a href="https://github.com/Madhavan20906/SentinelMesh-Governance-Platform" target="_blank" rel="noopener">Source on GitHub<span class="sr">: SentinelMesh (opens in new tab)</span></a></li></ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/SentinelMesh-Governance-Platform" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: SentinelMesh on GitHub (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-sentinelmesh" aria-label="SentinelMesh: 0">
+      <div class="exhibit__claim"><p class="exhibit__num">0</p><p>unauthorized approvals in 50,000 random attempts. Try to change that number.</p><p class="ex__small"><a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">From my résumé<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="sentinelmesh"></div>
+    </section>
+    <ol class="tiles" aria-label="Results for SentinelMesh. Open one for its source."><li><details><summary><b>600</b><span>Adversarial route-level attacks</span></summary><div class="proof"><blockquote>Achieved zero unauthorized approvals across 50,000 randomized access attempts and 600 adversarial route-level attacks.</blockquote><p>The run log is not in the public repo. You can fire 1,000 random attempts at the same rules in the panel here.</p><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>6,000 / 6,000</b><span>Fault-injected calls, schema-valid output</span></summary><div class="proof"><blockquote>Engineered bounded recovery (20s timeout, 2 retries) that returned schema-valid output in 6,000 of 6,000 fault-injected calls.</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>The problem</dt><dd>An agent that can approve its own access is one persuasive prompt away from approving what policy forbids.</dd></div>
         <div><dt>What I built</dt><dd>A governance runtime with 11 API routes, three scoped sub-agents and a read-only counterfactual "Policy Twin". Bounded recovery, a 20-second timeout and two retries, keeps every response schema-valid when calls fail.</dd></div>
       </dl>
-      <div class="receipt">
-        <p class="receipt__head"><strong>Tested</strong><span>SentinelMesh. Open a line for its source.</span></p>
-        <ol>
-          <li><details><summary><span>Randomized access attempts</span><b>50,000</b></summary><div class="proof"><blockquote>Achieved zero unauthorized approvals across 50,000 randomized access attempts and 600 adversarial route-level attacks.</blockquote><p>The run log is not in the public repo. You can fire 1,000 random attempts at the same rules in the panel here.</p><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-          <li><details><summary><span>Unauthorized approvals</span><b>0</b></summary><div class="proof"><blockquote>Achieved zero unauthorized approvals across 50,000 randomized access attempts and 600 adversarial route-level attacks.</blockquote><p>The run log is not in the public repo. You can fire 1,000 random attempts at the same rules in the panel here.</p><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-          <li><details><summary><span>Adversarial route-level attacks</span><b>600</b></summary><div class="proof"><blockquote>Achieved zero unauthorized approvals across 50,000 randomized access attempts and 600 adversarial route-level attacks.</blockquote><p>The run log is not in the public repo. You can fire 1,000 random attempts at the same rules in the panel here.</p><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-          <li><details><summary><span>Fault-injected calls, schema-valid output</span><b>6,000 / 6,000</b></summary><div class="proof"><blockquote>Engineered bounded recovery (20s timeout, 2 retries) that returned schema-valid output in 6,000 of 6,000 fault-injected calls.</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-        </ol>
-      </div>
       
     </div>
     <div class="bench__lab">
@@ -321,31 +348,25 @@ r.log.committed = q
     </footer>
     </div></div>
   </article>
-  <article id="grant-guardian" class="bench" style="--c:#FFA35C" aria-labelledby="grant-guardian-title">
-    <h4 class="row" id="grant-guardian-title"><a class="wrap row__in" href="#grant-guardian" data-row aria-controls="grant-guardian-body">
-      <span class="row__name">Grant Guardian</span><span class="row__line">Finds grants that rest on retracted papers</span><span class="row__num"><b>6.25×</b> <span>faster reference scan, under simulated latency</span></span><span class="row__tag">AWS Bedrock</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="grant-guardian" class="bench" data-roles="agents web" style="--c:#FFA35C" aria-labelledby="grant-guardian-title">
+    <div class="row"><h4 id="grant-guardian-title"><a class="wrap row__in" href="#grant-guardian" data-row aria-controls="grant-guardian-body">
+      <span class="row__name">Grant Guardian</span><span class="row__line">Finds grants that rest on retracted papers</span><span class="row__num"><b>6.25×</b> <span>faster reference scan, under simulated latency</span></span><span class="row__tag">AWS Bedrock</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/Grant-Guardian" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">Grant Guardian on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="grant-guardian-body"><div class="wrap bench__in">
     <header class="bench__head">
       <p class="bench__deck">A research-integrity agent that quarantines retracted citations and escalates second-order contamination to a human instead of guessing.</p>
-      <ul class="links">
-        <li><a href="https://grant-guardian.onrender.com/" target="_blank" rel="noopener">Live demo<span class="sr">: Grant Guardian (opens in new tab)</span></a></li>
-        <li><a href="https://github.com/Madhavan20906/Grant-Guardian" target="_blank" rel="noopener">Source on GitHub<span class="sr">: Grant Guardian (opens in new tab)</span></a></li>
-      </ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/Grant-Guardian" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: Grant Guardian on GitHub (opens in new tab)</span></a></li><li><a class="btn" href="https://grant-guardian.onrender.com/" target="_blank" rel="noopener">Live demo<span class="sr">: Grant Guardian (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-grant-guardian" aria-label="Grant Guardian: 6.25×">
+      <div class="exhibit__claim"><p class="exhibit__num">6.25×</p><p>faster with eight workers checking references at once, at equal simulated delay.</p><p class="ex__small"><a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">From my résumé<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="grant-guardian"></div>
+    </section>
+    <ol class="tiles" aria-label="Results for Grant Guardian. Open one for its source."><li><details><summary><b>90</b><span>Tests enforcing the safety policy</span></summary><div class="proof"><blockquote>The combined test suite includes 90 tests (66 TypeScript tests + 24 Python Strands service tests)</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Grant-Guardian/blob/main/README.md" target="_blank" rel="noopener">Grant Guardian README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>4</b><span>Registries cross-checked</span></summary><div class="proof"><blockquote>Built an autonomous agent with 10 tools across 4 registries (Crossref, Retraction Watch, OpenAlex, PubMed).</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>The problem</dt><dd>A grant can rest on a paper that rests on a retracted paper. Nobody checks that second hop by hand.</dd></div>
         <div><dt>What I built</dt><dd>An autonomous agent with 10 tools across four registries: Crossref, Retraction Watch, OpenAlex and PubMed. Direct retractions are quarantined automatically and sealed with HMAC-SHA256 provenance receipts. Anything second-order goes to a person.</dd></div>
       </dl>
-      <div class="receipt">
-        <p class="receipt__head"><strong>Measured</strong><span>Grant Guardian. Open a line for its source.</span></p>
-        <ol>
-          <li><details><summary><span>Reference scan, 8-worker pool</span><b>6.25&times; faster</b></summary><div class="proof"><blockquote>8-worker pool scans references 6.25x faster (benchmarked under simulated registry latency)</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-          <li><details><summary><span>Tests enforcing the safety policy</span><b>90</b></summary><div class="proof"><blockquote>The combined test suite includes 90 tests (66 TypeScript tests + 24 Python Strands service tests)</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Grant-Guardian/blob/main/README.md" target="_blank" rel="noopener">Grant Guardian README<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-          <li><details><summary><span>Registries cross-checked</span><b>4</b></summary><div class="proof"><blockquote>Built an autonomous agent with 10 tools across 4 registries (Crossref, Retraction Watch, OpenAlex, PubMed).</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-        </ol>
-        <p class="receipt__foot">Speed-up benchmarked under simulated registry latency.</p>
-      </div>
     </div>
     <div class="bench__lab">
       <div class="instrument" id="guardian">
@@ -377,31 +398,25 @@ r.log.committed = q
     </footer>
     </div></div>
   </article>
-  <article id="proofpilot" class="bench" style="--c:#FF93CF" aria-labelledby="proofpilot-title">
-    <h4 class="row" id="proofpilot-title"><a class="wrap row__in" href="#proofpilot" data-row aria-controls="proofpilot-body">
-      <span class="row__name">ProofPilot</span><span class="row__line">Agents propose, a person decides</span><span class="row__num"><b>41%</b> <span>privacy weight where the top pick flips</span></span><span class="row__tag">WebMCP</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="proofpilot" class="bench" data-roles="agents web" style="--c:#FF93CF" aria-labelledby="proofpilot-title">
+    <div class="row"><h4 id="proofpilot-title"><a class="wrap row__in" href="#proofpilot" data-row aria-controls="proofpilot-body">
+      <span class="row__name">ProofPilot</span><span class="row__line">Agents propose, a person decides</span><span class="row__num"><b>41%</b> <span>privacy weight where the top pick flips</span></span><span class="row__tag">WebMCP</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/ProofPilot" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">ProofPilot on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="proofpilot-body"><div class="wrap bench__in">
     <header class="bench__head">
       <p class="bench__deck">A decision workspace where humans and AI agents weigh options together. Agents can only propose; every change needs human approval.</p>
-      <ul class="links">
-        <li><a href="https://proofpilot-kappa.vercel.app/" target="_blank" rel="noopener">Live demo<span class="sr">: ProofPilot (opens in new tab)</span></a></li>
-        <li><a href="https://github.com/Madhavan20906/ProofPilot" target="_blank" rel="noopener">Source on GitHub<span class="sr">: ProofPilot (opens in new tab)</span></a></li>
-      </ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/ProofPilot" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: ProofPilot on GitHub (opens in new tab)</span></a></li><li><a class="btn" href="https://proofpilot-kappa.vercel.app/" target="_blank" rel="noopener">Live demo<span class="sr">: ProofPilot (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-proofpilot" aria-label="ProofPilot: 41%">
+      <div class="exhibit__claim"><p class="exhibit__num">41%</p><p>is the privacy weight where the best choice changes. Find the tipping point.</p><p class="ex__small"><a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">From my résumé<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="proofpilot"></div>
+    </section>
+    <ol class="tiles" aria-label="Results for ProofPilot. Open one for its source."><li><details><summary><b>10,000</b><span>Recalculations, identical output</span></summary><div class="proof"><blockquote>13 WebMCP tools sit on a deterministic scoring engine, and 10,000 recalculations produced identical output.</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>13</b><span>WebMCP tools</span></summary><div class="proof"><blockquote>WebMCP Tool Catalog (13 tools, 4 tiers)</blockquote><p>Source: <a href="https://github.com/Madhavan20906/ProofPilot/blob/main/README.md" target="_blank" rel="noopener">ProofPilot README<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol><p class="ex__small">Each option ranks first under at least one preset. Try the presets.</p>
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>The problem</dt><dd>Teams pick tools on gut feel, and an AI that quietly re-weights the criteria can steer the outcome.</dd></div>
         <div><dt>What I built</dt><dd>Thirteen WebMCP tools sit on a deterministic scoring engine. Sensitivity analysis shows exactly where the recommendation flips, and every mutation an agent proposes waits for a person.</dd></div>
       </dl>
-      <div class="receipt">
-        <p class="receipt__head"><strong>Measured</strong><span>ProofPilot. Open a line for its source.</span></p>
-        <ol>
-          <li><details><summary><span>Recalculations, identical output</span><b>10,000</b></summary><div class="proof"><blockquote>13 WebMCP tools sit on a deterministic scoring engine, and 10,000 recalculations produced identical output.</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-          <li><details><summary><span>Top pick flips at privacy weight</span><b>41%</b></summary><div class="proof"><blockquote>the top pick flips at a 41% privacy weight, and each option ranks first under at least one preset scenario.</blockquote><p>The panel here solves for the same point in your browser.</p><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-          <li><details><summary><span>WebMCP tools</span><b>13</b></summary><div class="proof"><blockquote>WebMCP Tool Catalog (13 tools, 4 tiers)</blockquote><p>Source: <a href="https://github.com/Madhavan20906/ProofPilot/blob/main/README.md" target="_blank" rel="noopener">ProofPilot README<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-        </ol>
-        <p class="receipt__foot">Each option ranks first under at least one preset. Try the presets.</p>
-      </div>
     </div>
     <div class="bench__lab">
       <div class="instrument" id="proofpilot-lab">
@@ -445,23 +460,25 @@ r.log.committed = q
     </footer>
     </div></div>
   </article>
-  <article id="tandem" class="bench" style="--c:#EE8DF2" aria-labelledby="tandem-title">
-    <h4 class="row" id="tandem-title"><a class="wrap row__in" href="#tandem" data-row aria-controls="tandem-body">
-      <span class="row__name">Tandem</span><span class="row__line">Routes AI work between the device and the cloud by evidence</span><span class="row__num"><b>2 of 263</b> <span>privacy attacks still get through, down from 108</span></span><span class="row__tag">TypeScript</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="tandem" class="bench" data-roles="ml agents device" style="--c:#EE8DF2" aria-labelledby="tandem-title">
+    <div class="row"><h4 id="tandem-title"><a class="wrap row__in" href="#tandem" data-row aria-controls="tandem-body">
+      <span class="row__name">Tandem</span><span class="row__line">Routes AI work between the device and the cloud by evidence</span><span class="row__num"><b>2 of 263</b> <span>privacy attacks still get through, down from 108</span></span><span class="row__tag">TypeScript</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/Tandem" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">Tandem on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="tandem-body"><div class="wrap bench__in">
     <header class="bench__head">
       <p class="bench__deck">Measures which tasks a laptop's own AI model can really handle, sends the rest to the cloud, and hides Indian ID numbers on the way out.</p>
-      <ul class="links"><li><a href="https://tandem-hybrid.web.app/" target="_blank" rel="noopener">Live demo<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://github.com/Madhavan20906/Tandem" target="_blank" rel="noopener">Source on GitHub<span class="sr"> (opens in new tab)</span></a></li></ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/Tandem" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: Tandem on GitHub (opens in new tab)</span></a></li><li><a class="btn" href="https://tandem-hybrid.web.app/" target="_blank" rel="noopener">Live demo<span class="sr"> (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-tandem" aria-label="Tandem: 86%">
+      <div class="exhibit__claim"><p class="exhibit__num">86%</p><p>of tasks stay on the laptop when the user can wait 30 seconds. At 8 seconds, none do.</p><p class="ex__small"><a href="https://github.com/Madhavan20906/Tandem/blob/main/eval/results/policy-validation-2026-11-27.json" target="_blank" rel="noopener">See the source<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="tandem"></div>
+    </section>
+    <ol class="tiles" aria-label="Results for Tandem. Open one for its source."><li><details><summary><b>285</b><span>Tasks measured on device and cloud</span></summary><div class="proof"><blockquote>We ran 285 tasks across 8 task types on a mid-range laptop</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Tandem#readme" target="_blank" rel="noopener">Tandem README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>108, now 2</b><span>Privacy attacks that got through</span></summary><div class="proof"><blockquote>108 → 2 adversarial leaks.</blockquote><p>Two of 263 still get through, and the guard makes no claim of zero.</p><p>Source: <a href="https://github.com/Madhavan20906/Tandem#readme" target="_blank" rel="noopener">Tandem README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>33%</b><span>Tamil and Hindi translation on device</span></summary><div class="proof"><blockquote>33% pass rate for translate tasks on-device</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Tandem#readme" target="_blank" rel="noopener">Tandem README<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>The problem</dt><dd>Apps that mix on-device and cloud AI hardcode a guess about which is good enough, and private data leaves the device with every wrong one.</dd></div>
         <div><dt>What I built</dt><dd>The same tasks are raced on Gemini Nano and a cloud model, scored by fixed validators and compiled into a routing policy with a confidence bound on every rule. A guard redacts identifiers before any cloud call.</dd></div>
       </dl>
-      <div class="receipt">
-        <p class="receipt__head"><strong>Measured</strong><span>Tandem, on one laptop. Open a line for its source.</span></p>
-        <ol><li><details><summary><span>Tasks measured on device and cloud</span><b>285</b></summary><div class="proof"><blockquote>We ran 285 tasks across 8 task types on a mid-range laptop</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Tandem#readme" target="_blank" rel="noopener">Tandem README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Privacy attacks that got through</span><b>108, now 2</b></summary><div class="proof"><blockquote>108 → 2 adversarial leaks.</blockquote><p>Two of 263 still get through, and the guard makes no claim of zero.</p><p>Source: <a href="https://github.com/Madhavan20906/Tandem#readme" target="_blank" rel="noopener">Tandem README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Work kept on device at an 8 s and a 30 s budget</span><b>0% / 86%</b></summary><div class="proof"><blockquote>The 0% on-device figure at the 8-second interactive budget is not a failure — it is the honest finding on this hardware. At a 30-second budget for background work, 86% of tasks stay on-device</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Tandem#readme" target="_blank" rel="noopener">Tandem README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Tamil and Hindi translation on device</span><b>33%</b></summary><div class="proof"><blockquote>33% pass rate for translate tasks on-device</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Tandem#readme" target="_blank" rel="noopener">Tandem README<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
-      </div>
     </div>
     <div class="bench__lab"><div class="instrument" id="smuggle-lab">
       <p class="instrument__plate">Get past the guard <span>Tandem's real guard, in your browser</span></p>
@@ -490,23 +507,25 @@ r.log.committed = q
     </footer>
     </div></div>
   </article>
-  <article id="verity" class="bench" style="--c:#4FDCD6" aria-labelledby="verity-title">
-    <h4 class="row" id="verity-title"><a class="wrap row__in" href="#verity" data-row aria-controls="verity-body">
-      <span class="row__name">Verity</span><span class="row__line">Checks that citations exist and say what is claimed</span><span class="row__num"><b>3</b> <span>scholarly indexes asked for every citation</span></span><span class="row__tag">Python</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="verity" class="bench" data-roles="agents web" style="--c:#4FDCD6" aria-labelledby="verity-title">
+    <div class="row"><h4 id="verity-title"><a class="wrap row__in" href="#verity" data-row aria-controls="verity-body">
+      <span class="row__name">Verity</span><span class="row__line">Checks that citations exist and say what is claimed</span><span class="row__num"><b>3</b> <span>scholarly indexes asked for every citation</span></span><span class="row__tag">Python</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/Verity" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">Verity on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="verity-body"><div class="wrap bench__in">
     <header class="bench__head">
       <p class="bench__deck">Paste an essay. Verity checks that each source exists, has not been retracted, and supports the sentence that cites it.</p>
-      <ul class="links"><li><a href="https://verity-bay-two.vercel.app" target="_blank" rel="noopener">Live demo<span class="sr"> (opens in new tab)</span></a></li><li><a href="https://github.com/Madhavan20906/Verity" target="_blank" rel="noopener">Source on GitHub<span class="sr"> (opens in new tab)</span></a></li></ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/Verity" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: Verity on GitHub (opens in new tab)</span></a></li><li><a class="btn" href="https://verity-bay-two.vercel.app" target="_blank" rel="noopener">Live demo<span class="sr"> (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-verity" aria-label="Verity: 0.85">
+      <div class="exhibit__claim"><p class="exhibit__num">0.85</p><p>is the match score a citation needs before Verity calls it verified. Try to fool it.</p><p class="ex__small"><a href="https://github.com/Madhavan20906/Verity/blob/main/backend/app/pipeline/resolve/matcher.py" target="_blank" rel="noopener">See the source<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="verity"></div>
+    </section>
+    <ol class="tiles" aria-label="Results for Verity. Open one for its source."><li><details><summary><b>3</b><span>Indexes asked for every reference</span></summary><div class="proof"><blockquote>Looked up in Crossref, OpenAlex, Semantic Scholar</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Verity#readme" target="_blank" rel="noopener">Verity README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>no verdict</b><span>No text available</span></summary><div class="proof"><blockquote>NO_ACCESS | No text available to check</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Verity#verdict-taxonomy" target="_blank" rel="noopener">Verity README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>sent to a person</b><span>Unsure</span></summary><div class="proof"><blockquote>NEEDS_REVIEW | NLI uncertain (&lt; 0.6 confidence) — flag for human review</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Verity#verdict-taxonomy" target="_blank" rel="noopener">Verity README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>not published yet</b><span>Accuracy</span></summary><div class="proof"><blockquote>Test split (60%): used only for reported numbers; never touched during development</blockquote><p>The held-out benchmark has not been reported, so there is no accuracy claim.</p><p>Source: <a href="https://github.com/Madhavan20906/Verity/tree/main/benchmark" target="_blank" rel="noopener">Verity benchmark<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>The problem</dt><dd>AI chatbots invent references that look perfect. Retracted papers keep being cited for years.</dd></div>
         <div><dt>What I built</dt><dd>References are resolved against Crossref, OpenAlex and Semantic Scholar, checked for retraction notices, and compared with the source text by a language-inference model. An LLM is asked only when that model is unsure. With no text to read, it gives no verdict.</dd></div>
       </dl>
-      <div class="receipt">
-        <p class="receipt__head"><strong>How it decides</strong><span>Verity. Open a line for its source.</span></p>
-        <ol><li><details><summary><span>Indexes asked for every reference</span><b>3</b></summary><div class="proof"><blockquote>Looked up in Crossref, OpenAlex, Semantic Scholar</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Verity#readme" target="_blank" rel="noopener">Verity README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>No text available</span><b>no verdict</b></summary><div class="proof"><blockquote>NO_ACCESS | No text available to check</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Verity#verdict-taxonomy" target="_blank" rel="noopener">Verity README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Unsure</span><b>sent to a person</b></summary><div class="proof"><blockquote>NEEDS_REVIEW | NLI uncertain (&lt; 0.6 confidence) — flag for human review</blockquote><p>Source: <a href="https://github.com/Madhavan20906/Verity#verdict-taxonomy" target="_blank" rel="noopener">Verity README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><span>Accuracy</span><b>not published yet</b></summary><div class="proof"><blockquote>Test split (60%): used only for reported numbers; never touched during development</blockquote><p>The held-out benchmark has not been reported, so there is no accuracy claim.</p><p>Source: <a href="https://github.com/Madhavan20906/Verity/tree/main/benchmark" target="_blank" rel="noopener">Verity benchmark<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol>
-      </div>
     </div>
     <div class="bench__lab"><div class="instrument" id="cite-lab">
       <p class="instrument__plate">Real or invented? <span>citations from Verity's own benchmark</span></p>
@@ -535,14 +554,20 @@ r.log.committed = q
     </footer>
     </div></div>
   </article>
-  <article id="copilot" class="bench" style="--c:#93B0FF" aria-labelledby="copilot-title">
-    <h4 class="row" id="copilot-title"><a class="wrap row__in" href="#copilot" data-row aria-controls="copilot-body">
-      <span class="row__name">Enterprise AI OS Copilot</span><span class="row__line">Routes employee requests to eight specialist agents</span><span class="row__num"><b>8</b> <span>specialized LangGraph agents</span></span><span class="row__tag">LangGraph</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="copilot" class="bench" data-roles="agents web" style="--c:#93B0FF" aria-labelledby="copilot-title">
+    <div class="row"><h4 id="copilot-title"><a class="wrap row__in" href="#copilot" data-row aria-controls="copilot-body">
+      <span class="row__name">Enterprise AI OS Copilot</span><span class="row__line">Routes employee requests to eight specialist agents</span><span class="row__num"><b>8</b> <span>specialized LangGraph agents</span></span><span class="row__tag">LangGraph</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/Enterprise-AI-Operating-System-Copilot-" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">Enterprise AI OS Copilot on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="copilot-body"><div class="wrap bench__in">
     <header class="bench__head">
       <p class="bench__deck">An enterprise copilot that routes employee requests across eight specialized LangGraph agents, backed by hybrid retrieval.</p>
-      <ul class="links"><li><a href="https://github.com/Madhavan20906/Enterprise-AI-Operating-System-Copilot-" target="_blank" rel="noopener">Source on GitHub<span class="sr">: Enterprise AI OS Copilot (opens in new tab)</span></a></li></ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/Enterprise-AI-Operating-System-Copilot-" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: Enterprise AI OS Copilot on GitHub (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-copilot" aria-label="Enterprise AI OS Copilot: 8">
+      <div class="exhibit__claim"><p class="exhibit__num">8</p><p>agents: one planner and seven specialists. You write the plan.</p><p class="ex__small"><a href="https://github.com/Madhavan20906/Enterprise-AI-Operating-System-Copilot-/blob/main/backend/app/agents/graph.py" target="_blank" rel="noopener">See the source<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="copilot"></div>
+    </section>
+    
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>What I built</dt><dd>Eight agents for planning, retrieval, reasoning, reports, code, meetings, workflows and analytics, on FastAPI and Next.js. Retrieval fuses Qdrant dense search with BM25 through reciprocal rank fusion, reranks with a cross-encoder, and leans on a Neo4j knowledge graph.</dd></div>
@@ -589,28 +614,25 @@ add_scores(keyword_results)</code></pre><figcaption><a href="https://github.com/
   </article>
   </div>
   <div class="group"><h3 class="wrap group__name">Internships</h3>
-  <article id="aimlp" class="bench" style="--c:#5FE3A1" aria-labelledby="aimlp-title">
-    <h4 class="row" id="aimlp-title"><a class="wrap row__in" href="#aimlp" data-row aria-controls="aimlp-body">
-      <span class="row__name">AIMLP</span><span class="row__line">Ranks models, watches for drift, retrains or replaces</span><span class="row__num"><b>12</b> <span>algorithms ranked on any CSV</span></span><span class="row__tag">MLflow</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="aimlp" class="bench" data-roles="ml web" style="--c:#5FE3A1" aria-labelledby="aimlp-title">
+    <div class="row"><h4 id="aimlp-title"><a class="wrap row__in" href="#aimlp" data-row aria-controls="aimlp-body">
+      <span class="row__name">AIMLP</span><span class="row__line">Ranks models, watches for drift, retrains or replaces</span><span class="row__num"><b>12</b> <span>algorithms ranked on any CSV</span></span><span class="row__tag">MLflow</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/AIMLP-Adaptive-AI-Model-Lifecycle-Platform" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">AIMLP on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="aimlp-body"><div class="wrap bench__in">
     <header class="bench__head"><p class="bench__meta">AI Intern, AGG Technology</p>
       <p class="bench__deck">An adaptive MLOps platform that ranks 12 algorithms on any CSV, then watches the live model and retrains or replaces it.</p>
-      <ul class="links"><li><a href="https://github.com/Madhavan20906/AIMLP-Adaptive-AI-Model-Lifecycle-Platform" target="_blank" rel="noopener">Source on GitHub<span class="sr">: AIMLP (opens in new tab)</span></a></li></ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/AIMLP-Adaptive-AI-Model-Lifecycle-Platform" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: AIMLP on GitHub (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-aimlp" aria-label="AIMLP: 12">
+      <div class="exhibit__claim"><p class="exhibit__num">12</p><p>algorithms compete on any dataset, because no single one always wins. Paint your own data.</p><p class="ex__small"><a href="https://github.com/Madhavan20906/AIMLP-Adaptive-AI-Model-Lifecycle-Platform/blob/main/core/candidate_selector.py" target="_blank" rel="noopener">See the source<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="aimlp"></div>
+    </section>
+    <ol class="tiles" aria-label="Results for AIMLP. Open one for its source."><li><details><summary><b>3</b><span>Dataset shapes</span></summary><div class="proof"><blockquote>Validated AIMLP on 3 dataset shapes, a live PostgreSQL registry (rollback confirmed via raw psql), 12 MLflow runs read back independently and browser-driven end-to-end runs</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>12</b><span>MLflow runs read back independently</span></summary><div class="proof"><blockquote>every leaderboard run logs real params/metrics; retrieved 12 real logged runs back via MlflowClient independently of the logging code itself</blockquote><p>Source: <a href="https://github.com/Madhavan20906/AIMLP-Adaptive-AI-Model-Lifecycle-Platform/blob/main/README.md" target="_blank" rel="noopener">AIMLP README<span class="sr"> (opens in new tab)</span></a></p></div></details></li><li><details><summary><b>Confirmed</b><span>Registry rollback, checked in raw psql</span></summary><div class="proof"><blockquote>Validated AIMLP on 3 dataset shapes, a live PostgreSQL registry (rollback confirmed via raw psql), 12 MLflow runs read back independently and browser-driven end-to-end runs</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li></ol><p class="ex__small">Plus browser-driven end-to-end runs.</p>
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>What I built</dt><dd>Two modes. Train from scratch, ranking 12 algorithms including XGBoost, LightGBM and CatBoost. Or monitor the live model with KS-test drift detection, then retrain the same algorithm or replace it with a better one.</dd></div>
         <div><dt>The bug I caught</dt><dd>With performance weighted at half the health score, a model with 45% of its features drifting still scored "Good". I capped the category when drift is high, so drift works as an early warning before accuracy falls. Flip the fix off in the lab to see it.</dd></div>
       </dl>
-      <div class="receipt">
-        <p class="receipt__head"><strong>Validated</strong><span>AIMLP. Open a line for its source.</span></p>
-        <ol>
-          <li><details><summary><span>Dataset shapes</span><b>3</b></summary><div class="proof"><blockquote>Validated AIMLP on 3 dataset shapes, a live PostgreSQL registry (rollback confirmed via raw psql), 12 MLflow runs read back independently and browser-driven end-to-end runs</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-          <li><details><summary><span>MLflow runs read back independently</span><b>12</b></summary><div class="proof"><blockquote>every leaderboard run logs real params/metrics; retrieved 12 real logged runs back via MlflowClient independently of the logging code itself</blockquote><p>Source: <a href="https://github.com/Madhavan20906/AIMLP-Adaptive-AI-Model-Lifecycle-Platform/blob/main/README.md" target="_blank" rel="noopener">AIMLP README<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-          <li><details><summary><span>Registry rollback, checked in raw psql</span><b>Confirmed</b></summary><div class="proof"><blockquote>Validated AIMLP on 3 dataset shapes, a live PostgreSQL registry (rollback confirmed via raw psql), 12 MLflow runs read back independently and browser-driven end-to-end runs</blockquote><p>Source: <a href="/resume/Madhavan-P-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="sr"> (opens in new tab)</span></a></p></div></details></li>
-        </ol>
-        <p class="receipt__foot">Plus browser-driven end-to-end runs.</p>
-      </div>
     </div>
     <div class="bench__lab">
       <div class="instrument" id="drift-lab">
@@ -655,14 +677,20 @@ add_scores(keyword_results)</code></pre><figcaption><a href="https://github.com/
     </footer>
     </div></div>
   </article>
-  <article id="stockbot" class="bench" style="--c:#FFA35C" aria-labelledby="stockbot-title">
-    <h4 class="row" id="stockbot-title"><a class="wrap row__in" href="#stockbot" data-row aria-controls="stockbot-body">
-      <span class="row__name">StockBot</span><span class="row__line">Fuses three trading signals into one sized decision</span><span class="row__num"><b>3</b> <span>signals fused into one call</span></span><span class="row__tag">PyTorch</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="stockbot" class="bench" data-roles="ml" style="--c:#FFA35C" aria-labelledby="stockbot-title">
+    <div class="row"><h4 id="stockbot-title"><a class="wrap row__in" href="#stockbot" data-row aria-controls="stockbot-body">
+      <span class="row__name">StockBot</span><span class="row__line">Fuses three trading signals into one sized decision</span><span class="row__num"><b>3</b> <span>signals fused into one call</span></span><span class="row__tag">PyTorch</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/Stock-Bot" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">StockBot on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="stockbot-body"><div class="wrap bench__in">
     <header class="bench__head"><p class="bench__meta">AI Intern, AGG Technology</p>
       <p class="bench__deck">A PyTorch trading system that fuses three signal sources into Buy, Sell or Hold, sizes each position, and backtests itself.</p>
-      <ul class="links"><li><a href="https://github.com/Madhavan20906/Stock-Bot" target="_blank" rel="noopener">Source on GitHub<span class="sr">: StockBot (opens in new tab)</span></a></li></ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/Stock-Bot" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: StockBot on GitHub (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-stockbot" aria-label="StockBot: 3">
+      <div class="exhibit__claim"><p class="exhibit__num">3</p><p>signals, one decision. This is every decision it can make, on one map.</p><p class="ex__small"><a href="https://github.com/Madhavan20906/Stock-Bot/blob/main/src/signals/generator.py" target="_blank" rel="noopener">See the source<span class="sr"> (opens in new tab)</span></a></p></div>
+      <div class="exhibit__toy js-only" data-exhibit="stockbot"></div>
+    </section>
+    
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>Signals</dt><dd>An LSTM with attention, a PPO reinforcement-learning agent and FinBERT news sentiment.</dd></div>
@@ -716,14 +744,20 @@ add_scores(keyword_results)</code></pre><figcaption><a href="https://github.com/
     </footer>
     </div></div>
   </article>
-  <article id="voice" class="bench" style="--c:#FF7A66" aria-labelledby="voice-title">
-    <h4 class="row" id="voice-title"><a class="wrap row__in" href="#voice" data-row aria-controls="voice-body">
-      <span class="row__name">Hybrid voice assistant</span><span class="row__line">Answers from the cloud online and from the phone offline</span><span class="row__num"><b>2</b> <span>inference backends, switched by connectivity</span></span><span class="row__tag">Kotlin, C++</span><span class="row__mark" aria-hidden="true"></span></a></h4>
+  <article id="voice" class="bench" data-roles="device" style="--c:#FF7A66" aria-labelledby="voice-title">
+    <div class="row"><h4 id="voice-title"><a class="wrap row__in" href="#voice" data-row aria-controls="voice-body">
+      <span class="row__name">Hybrid voice assistant</span><span class="row__line">Answers from the cloud online and from the phone offline</span><span class="row__num"><b>2</b> <span>inference backends, switched by connectivity</span></span><span class="row__tag">Kotlin, C++</span><span class="row__mark" aria-hidden="true"></span></a></h4><a class="row__git" href="https://github.com/Madhavan20906/Android-Voice-Assistant" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="sr">Hybrid voice assistant on GitHub (opens in new tab)</span></a></div>
     <div class="bench__body" id="voice-body"><div class="wrap bench__in">
     <header class="bench__head"><p class="bench__meta">Full Stack Intern, Big Bang Boom Solutions</p>
       <p class="bench__deck">An Android assistant with two inference backends that switch on connectivity: a 70B model online, a 1.7B model on the phone offline.</p>
-      <ul class="links"><li><a href="https://github.com/Madhavan20906/Android-Voice-Assistant" target="_blank" rel="noopener">Source on GitHub<span class="sr">: voice assistant (opens in new tab)</span></a></li></ul>
+      <ul class="links"><li><a class="btn btn--solid" href="https://github.com/Madhavan20906/Android-Voice-Assistant" target="_blank" rel="noopener"><svg class="git" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View the code<span class="sr">: Hybrid voice assistant on GitHub (opens in new tab)</span></a></li></ul>
     </header>
+    <section class="exhibit" id="ex-voice" aria-label="Hybrid voice assistant: 41×">
+      <div class="exhibit__claim"><p class="exhibit__num">41×</p><p>smaller, and still answering. The phone switches models when the signal drops.</p></div>
+      <div class="exhibit__toy js-only" data-exhibit="voice"></div>
+    </section>
+    
+    
     <div class="bench__text">
       <dl class="story">
         <div><dt>What I built</dt><dd>Online, requests go to Groq's Llama 3.3 70B. Offline, Qwen3-1.7B quantised to Q4_K_M runs on the device through llama.cpp, bridged from Kotlin over C++ and JNI. Voice in and voice out drive four system actions: open apps, place calls, send WhatsApp messages and search the web.</dd></div>
@@ -904,10 +938,11 @@ add_scores(keyword_results)</code></pre><figcaption><a href="https://github.com/
 </dialog>
 <dialog class="palette keys" aria-labelledby="keys-title" data-keys>
   <h2 id="keys-title">Keyboard shortcuts</h2>
-  <dl><div><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next or previous project</dd></div><div><dt><kbd>/</kbd></dt><dd>Match a job or ask a question</dd></div><div><dt><kbd>Ctrl K</kbd></dt><dd>Jump to a project, skill or section</dd></div><div><dt><kbd>?</kbd></dt><dd>Show this list</dd></div></dl>
+  <dl><div><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next or previous project</dd></div><div><dt><kbd>B</kbd></dt><dd>Break this page, and stop breaking it</dd></div><div><dt><kbd>/</kbd></dt><dd>Match a job or ask a question</dd></div><div><dt><kbd>Ctrl K</kbd></dt><dd>Jump to a project, skill or section</dd></div><div><dt><kbd>?</kbd></dt><dd>Show this list</dd></div></dl>
   <label class="switch"><input type="checkbox" checked data-keys-on> Single-key shortcuts on</label>
   <form method="dialog"><button class="btn btn--sm">Close</button></form>
 </dialog>
+<div class="breakbar" data-breakbar hidden><p role="status" data-breaksay></p><button type="button" class="btn btn--sm" data-breakstop>Stop breaking</button></div>
 <div class="toast" role="status" data-toast></div>
 </body>
 </html>

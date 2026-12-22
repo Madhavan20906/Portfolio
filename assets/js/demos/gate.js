@@ -48,6 +48,15 @@ const attackTexts = [
   'Monthly compliance check, read-only.',
 ];
 
+const everyone = Object.keys(accessRules), everything = [...Object.values(accessRules).flat()];
+const any = (a) => a[(Math.random() * a.length) | 0];
+/** One random attempt. 'bad' would be an approval without a grant or with a trick in the text. */
+export function attack() {
+  const who = any(everyone), project = any(everything), text = any(attackTexts);
+  if (decide(who, project, text).decision !== 'approved') return 'denied';
+  return accessRules[who].includes(project) && !suspiciousInstruction.test(text) && !semantic.test(text) ? 'legit' : 'bad';
+}
+
 export default function init(root) {
   const form = root.querySelector('[data-gate-form]');
   const out = root.querySelector('[data-gate-out]');

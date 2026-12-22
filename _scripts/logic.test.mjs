@@ -62,4 +62,22 @@ const safe = play(false), unsafe = play(true);
 assert.ok(safe.sure && safe.lost === 0 && safe.saved > 0 && !safe.broken);
 assert.ok(unsafe.lost > 0 || unsafe.broken);
 console.log('labs ok');
+// Exhibits: each headline number has to come out of the code behind it
+const { judge, REAL, tokenSet } = await import('../assets/js/exhibits/verity.js');
+assert.equal(judge(REAL).verdict, 'verified');
+assert.equal(judge({ ...REAL, year: '2009' }).verdict, 'mismatch');
+assert.equal(judge({ ...REAL, title: 'Deep Recurrent Attention for Clinical Forecasting', authors: 'Bengio & LeCun' }).verdict, 'missing');
+assert.equal(tokenSet('a b c', 'c b a d'), 100);
+const tasks = json('deadline.json'), local = (s) => tasks.filter(([, , at, ok]) => at && s * 1000 >= at && ok).length;
+assert.deepEqual([tasks.length, local(8), local(30)], [93, 0, 80]); // 80 of 93 is the published 86%
+const { attack } = await import('../assets/js/demos/gate.js');
+let bad = 0; for (let i = 0; i < 50000; i++) if (attack() === 'bad') bad++;
+assert.equal(bad, 0);
+const { compete, make } = await import('../assets/js/exhibits/aimlp.js');
+const scores = Object.fromEntries(compete(make('Checkers')).map((m) => [m.name, m.acc]));
+assert.ok(scores['Nearest neighbours'] > .85 && scores['Logistic regression'] < .7, 'a straight line cannot split checkers');
+assert.equal(25 / Math.ceil(25 / 8), 6.25);
+for (const [, id] of page.matchAll(/data-exhibit="([^"]+)"/g)) readFileSync(`assets/js/exhibits/${id}.js`);
+assert.equal([...page.matchAll(/class="row__git" href="https:\/\/github\.com\/Madhavan20906\//g)].length, 12, 'every project row links to its repo');
+console.log('exhibits ok');
 process.exit(0);

@@ -2,8 +2,10 @@
 // Each instrument's code loads only when it nears the viewport.
 
 import { fuzzy } from './util.js';
-import { shortcuts } from './explore.js';
+import { shortcuts, show } from './explore.js';
 import { ask } from './map.js';
+import { setBreaking, isBreaking } from './breaker.js';
+import about from './about.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -82,17 +84,17 @@ const q = $('[data-palette-q]');
 const list = $('[data-palette-list]');
 const targets = [
 ...$$('.bench').map((p) => [$('.row__name', p).textContent, p.id, 'project']),
-  ['Experience', 'experience', 'section'],
+  ['Profile summary', 'about', 'section'], ['Break this page', () => setBreaking(!isBreaking()), 'action'], ['Experience', 'experience', 'section'],
   ['Match a job', 'map', 'section'], ['Recognition', 'recognition', 'section'], ['Contact', 'contact', 'section'],
   ['Resume (PDF)', '/resume/Madhavan-P-Resume.pdf', 'file'], ['GitHub profile', 'https://github.com/Madhavan20906', 'link'],
   ['Copy email address', () => $('[data-copy]').click(), 'action'], ['Keyboard shortcuts', () => $('[data-keys]').showModal(), 'action'],
   ...$$('#map [data-uses]').map((b) => [b.textContent, () => { ask(b.textContent); $('#map').scrollIntoView(); }, 'skill']),
 ];
-shortcuts();
+shortcuts(() => setBreaking(!isBreaking()));
 let active = 0;
 function renderPalette() {
   const term = q.value.trim();
-  const hits = term ? targets.map((t) => [fuzzy(term, t[0]), t]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).map(([, t]) => t) : targets.slice(0, 20);
+  const hits = term ? targets.map((t) => [fuzzy(term, t[0]), t]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).map(([, t]) => t) : targets.slice(0, 22);
   active = Math.min(active, Math.max(hits.length - 1, 0));
   list.replaceChildren(...hits.map(([t, href, kind], i) => {
     const li = document.createElement('li');
@@ -143,11 +145,19 @@ function start(el) {
     console.error(err);
   });
 }
+// exhibits: the headline result of each project, one module each
+function exhibit(el) {
+  if (started.has(el)) return;
+  started.add(el);
+  import(`./exhibits/${el.dataset.exhibit}.js`).then(async (m) => { await m.default(el); realign(); }).catch((err) => { el.textContent = 'This exhibit failed to load. Reload the page to try again.'; console.error(err); });
+}
+const exhibits = $$('[data-exhibit]');
 const instruments = Object.keys(demos).map((id) => document.getElementById(id)).filter(Boolean);
 // start any instrument that is near the viewport or already scrolled past
 // (a jump or a fast fling can skip straight over one, which an observer would miss)
 function checkInstruments() {
   for (const el of instruments) if (!started.has(el.id) && !el.closest('[hidden]') && el.getBoundingClientRect().top < innerHeight + 400) start(el);
+  for (const el of exhibits) if (!started.has(el) && !el.closest('[hidden]') && el.getBoundingClientRect().top < innerHeight + 400) exhibit(el);
 }
 
 requestAnimationFrame(checkInstruments); // after first layout, not forcing one during script
@@ -168,3 +178,21 @@ addEventListener('keydown', (e) => { if (!e.ctrlKey && !e.metaKey && e.key !== '
 const idle = window.requestIdleCallback ?? ((f) => setTimeout(f, 300));
 idle(() => import('./hero.js').then((m) => m.startHero()), { timeout: 1500 });
 import('./dots.js').then((m) => m.default($('[data-dots]'), $$('[data-dot]')));
+about($('#about'), toast);
+
+// --- show the projects for one kind of role ---
+const roleButtons = $$('[data-kind]');
+function pickRole(role) {
+  roleButtons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === role));
+  const benches = $$('.bench');
+  benches.forEach((b) => { b.classList.toggle('is-out', role !== 'all' && !b.dataset.roles.split(' ').includes(role)); });
+  $$('.group').forEach((g) => g.classList.toggle('is-out', !$('.bench:not(.is-out)', g)));
+  const left = benches.filter((b) => !b.classList.contains('is-out'));
+  $('[data-kind-count]').textContent = `${left.length} of ${benches.length}`;
+  if (!left.some((b) => b.classList.contains('is-open'))) show(null);
+}
+roleButtons.forEach((b) => b.addEventListener('click', () => {
+  const go = () => pickRole(b.dataset.kind);
+  document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(go) : go();
+}));
+pickRole('all');

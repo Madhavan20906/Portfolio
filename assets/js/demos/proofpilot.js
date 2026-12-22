@@ -3,7 +3,7 @@
 // self-contained on purpose: a cached main.js from an older deploy must not break this module
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const options = [
+export const options = [
   { name: 'Cursor', s: { dev: 95, team: 78, privacy: 45, cost: 68 } },
   { name: 'GitHub Copilot', s: { dev: 84, team: 92, privacy: 62, cost: 78 } },
   { name: 'Gemini Code Assist', s: { dev: 70, team: 74, privacy: 78, cost: 86 } },
@@ -15,10 +15,10 @@ const presets = {
   'developer-velocity': { dev: 60, team: 20, privacy: 10, cost: 10 },
   'cost-optimized': { cost: 45, dev: 25, team: 15, privacy: 15 },
 };
-const score = (o, w) => Object.keys(w).reduce((t, k) => t + o.s[k] * (w[k] / 100), 0);
+export const score = (o, w) => Object.keys(w).reduce((t, k) => t + o.s[k] * (w[k] / 100), 0);
 
 // privacy at p%, the other criteria keep their base proportions and share the rest
-function weightsFor(p) {
+export function weightsFor(p) {
   const rest = 100 - p, others = base.dev + base.team + base.cost;
   return { privacy: p, dev: base.dev / others * rest, team: base.team / others * rest, cost: base.cost / others * rest };
 }
