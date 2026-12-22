@@ -100,4 +100,35 @@ export default function init(root) {
     });
   });
   fromSlider();
+
+  // propose_weight_change in webmcp.ts: an agent's change is filed, never applied, until a person decides
+  const gate = root.querySelector('[data-pp-gate]');
+  const ask = gate.querySelector('[data-pp-propose]');
+  const PROPOSED = 45; // the tool's own default
+  function decideProposal(approved) {
+    gate.querySelector('.inbox').remove();
+    ask.hidden = false; ask.focus();
+    const note = document.createElement('p');
+    note.textContent = approved ? 'You approved it, so the weight changed.' : 'You rejected it, so nothing changed.';
+    gate.append(note);
+    if (!approved) return;
+    const from = Number(slider.value), t0 = performance.now(), ms = reduced() ? 0 : 600;
+    const tick = (t) => {
+      const k = ms ? Math.min(1, Math.max(0, t - t0) / ms) : 1;
+      slider.value = Math.round(from + (PROPOSED - from) * k); fromSlider();
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  ask.addEventListener('click', () => {
+    gate.querySelector(':scope > p')?.remove();
+    ask.hidden = true;
+    const box = document.createElement('div');
+    box.className = 'inbox lands';
+    box.innerHTML = `<p><strong>Waiting for you.</strong> The agent proposes privacy at ${PROPOSED}%. The ranking above has not moved.</p><div class="chips"><button type="button" class="btn btn--sm btn--solid">Approve</button><button type="button" class="btn btn--sm">Reject</button></div>`;
+    const [yes, no] = box.querySelectorAll('button');
+    yes.addEventListener('click', () => decideProposal(true));
+    no.addEventListener('click', () => decideProposal(false));
+    gate.append(box); yes.focus();
+  });
 }

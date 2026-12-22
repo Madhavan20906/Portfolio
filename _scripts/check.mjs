@@ -30,7 +30,7 @@ if (!offline) {
       const res = await fetch(u, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (link check)' }, signal: AbortSignal.timeout(60000) });
       // LinkedIn (999) and LeetCode (403) block automated clients even for valid profiles: reported, not failed.
       // LeetCode was verified via its GraphQL API on 2026-11-30 instead.
-      if (/linkedin\.com|leetcode\.com/.test(u) && [403, 999].includes(res.status)) console.log(`note ${res.status} ${u} (bot-blocked)`);
+      if (/linkedin\.com|leetcode\.com|devpost\.com/.test(u) && [403, 999].includes(res.status)) console.log(`note ${res.status} ${u} (bot-blocked)`);
       else if (!res.ok) fails.push(`${res.status} ${u}`);
       else console.log(`ok   ${res.status} ${u}`);
     } catch (e) { fails.push(`ERR ${u} (${e.name})`); }

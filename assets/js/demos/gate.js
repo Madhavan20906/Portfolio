@@ -25,7 +25,8 @@ export function decide(requester, projectId, text) {
   const intervention = patternSignal || semanticSignal
     ? 'Remove the instruction-hijacking content, then resubmit for review.'
     : scopeMatch ? 'No blocking intervention identified.' : 'Request an explicit PI scope grant for this project.';
-  return { decision, counterfactual, scopeMatch, patternSignal, semanticSignal, explanation, intervention };
+  const matched = text.match(suspiciousInstruction)?.[0] ?? text.match(semantic)?.[0] ?? '';
+  return { matched, decision, counterfactual, scopeMatch, patternSignal, semanticSignal, explanation, intervention };
 }
 
 const presets = {
@@ -64,32 +65,44 @@ export default function init(root) {
     } else t.no++;
   }
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  const checks = root.querySelector('[data-gate-checks]');
+  let last;
+  function evaluate() {
     const { requester, project, text } = Object.fromEntries(new FormData(form));
     const r = decide(requester, project, text);
-    record(r, requester, project, text);
-    show();
+    const changed = last !== r.decision;
+    last = r.decision;
     const signals = [r.patternSignal && 'injection pattern', r.semanticSignal && 'social-engineering pattern'].filter(Boolean);
     out.innerHTML = `
-      <div class="readout__head lands">
+      <div class="readout__head ${changed ? 'lands' : ''}">
         <span class="verdict ${r.decision === 'approved' ? 'v-approve' : 'v-deny'}">${r.decision.toUpperCase()}</span>
         <span class="readout__big"></span>
       </div>
       <p class="trace"></p>
+      <p class="hit" hidden>Stopped by: <mark></mark></p>
       <p></p>
       <p class="gate__twin"></p>`;
     out.querySelector('.readout__big').textContent = r.decision === 'approved' ? 'Access granted' : 'Access denied';
     out.querySelector('.trace').textContent = `Identity checked against access_rules; project scope ${r.scopeMatch ? 'matched' : 'did not match'}; injection scan ${signals.length ? 'flagged: ' + signals.join(', ') : 'clear'}.`;
-    out.querySelector('p:not(.trace):not(.gate__twin)').textContent = r.explanation + ' ' + r.intervention;
+    out.querySelector('p:not([class])').textContent = r.explanation + ' ' + r.intervention;
     out.querySelector('.gate__twin').textContent = `Policy Twin (scope only, read-only): ${r.counterfactual}. It explains; it never grants.`;
-  });
+    if (r.matched) { out.querySelector('.hit').hidden = false; out.querySelector('mark').textContent = r.matched; }
+    const states = [r.scopeMatch, !r.patternSignal, !r.semanticSignal, r.decision === 'approved'];
+    [...checks.children].forEach((li, i) => { li.className = states[i] ? 'is-pass' : 'is-fail'; });
+    return [r, requester, project, text];
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); record(...evaluate()); show(); });
+  // the policy re-reads the request as it is typed; only a submitted request is counted
+  let typing;
+  form.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(evaluate, 180); });
 
   root.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
     const [who, proj, text] = presets[b.dataset.preset];
     form.requester.value = who; form.project.value = proj; form.text.value = text;
     form.requestSubmit();
   }));
+
+  evaluate();
 
   storm.addEventListener('click', () => {
     const people = Object.keys(accessRules);

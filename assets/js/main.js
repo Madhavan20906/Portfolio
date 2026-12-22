@@ -1,6 +1,9 @@
 // Page chrome: reading progress, active section, Ctrl+K palette, tabs, skills filter, copy.
 // Each instrument's code loads only when it nears the viewport.
 
+import { fuzzy } from './util.js';
+import { setView, shortcuts, filterStrips } from './explore.js';
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -76,17 +79,28 @@ $$('[role="tablist"]').forEach((list) => {
 // --- skills: which projects use this? ---
 const names = { sentinelmesh: 'SentinelMesh', 'grant-guardian': 'Grant Guardian', proofpilot: 'ProofPilot', copilot: 'Enterprise AI OS Copilot', aimlp: 'AIMLP', voice: 'Hybrid voice assistant', stockbot: 'StockBot', experience: 'Internship work' };
 const skillsOut = $('[data-skills-out]');
-$$('[data-skills] .chip').forEach((chip) => chip.addEventListener('click', () => {
-  $$('[data-skills] .chip').forEach((c) => c.setAttribute('aria-pressed', c === chip));
-  const ids = chip.dataset.uses.split(',').filter(Boolean);
-  skillsOut.replaceChildren();
-  const lead = document.createElement('strong');
-  lead.textContent = chip.textContent + ':';
-  skillsOut.append(lead);
-  if (!ids.length) { skillsOut.append(' on my resume, but not used by a project shown here.'); return; }
-  ids.forEach((id) => { const a = document.createElement('a'); a.href = '#' + id; a.textContent = names[id]; skillsOut.append(a); });
-}));
-$$('[data-skills] .chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+const segs = $$('[data-seg]');
+const chips = $$('[data-skills] .chip');
+let picked = null;
+function showSkill(chip) {
+  const ids = chip ? chip.dataset.uses.split(',').filter(Boolean) : [];
+  segs.forEach((s) => { const on = ids.includes(s.dataset.seg); s.classList.toggle('is-on', on); s.firstChild.tabIndex = on ? 0 : -1; });
+  const shown = ids.filter((id) => id !== 'experience').map((id) => names[id]);
+  if (ids.includes('experience')) shown.push('internship work');
+  skillsOut.textContent = !chip ? 'Choose a skill to see where I used it.'
+    : shown.length ? `${chip.textContent}: ${shown.join(', ')}.` : `${chip.textContent}: on my resume, but not used by a project shown here.`;
+}
+function pickSkill(chip) {
+  picked = chip;
+  chips.forEach((c) => c.setAttribute('aria-pressed', c === chip));
+  showSkill(chip);
+}
+chips.forEach((chip) => {
+  chip.addEventListener('click', () => pickSkill(chip === picked ? null : chip));
+  chip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showSkill(chip); });
+  chip.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') showSkill(picked); });
+});
+chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
 
 // --- command palette: jump anywhere from the keyboard ---
 const dlg = $('[data-palette]');
@@ -96,23 +110,30 @@ const targets = [
   ['Try the access policy', 'gate', 'demo'], ['SentinelMesh', 'sentinelmesh', 'project'], ['Grant Guardian', 'grant-guardian', 'project'],
   ['ProofPilot', 'proofpilot', 'project'], ['Enterprise AI OS Copilot', 'copilot', 'project'], ['AIMLP', 'aimlp', 'internship'],
   ['Hybrid voice assistant', 'voice', 'internship'], ['StockBot', 'stockbot', 'internship'], ['Experience', 'experience', 'section'],
-  ['Skills', 'skills', 'section'], ['Recognition', 'recognition', 'section'], ['Contact', 'contact', 'section'],
+  ['Overview', 'overview', 'section'], ['Skills', 'skills', 'section'], ['Recognition', 'recognition', 'section'], ['Contact', 'contact', 'section'],
   ['Resume (PDF)', '/resume/Madhavan-P-Resume.pdf', 'file'], ['GitHub profile', 'https://github.com/Madhavan20906', 'link'],
+  ['Engineer view', () => setView('engineer', toast), 'view'], ['Quick view', () => setView('quick', toast), 'view'],
+  ['Copy email address', () => $('[data-copy]').click(), 'action'], ['Keyboard shortcuts', () => $('[data-keys]').showModal(), 'action'],
+  ...$$('[data-filter]').filter((f) => f.dataset.filter).map((f) => [`Show projects: ${f.textContent}`, () => { filterStrips(f.dataset.filter); $('#overview').scrollIntoView(); }, 'filter']),
+  ...chips.map((c) => [c.textContent, () => { pickSkill(c); $('#skills').scrollIntoView(); }, 'skill']),
 ];
+shortcuts(toast);
 let active = 0;
 function renderPalette() {
-  const term = q.value.trim().toLowerCase();
-  const hits = targets.filter(([t]) => t.toLowerCase().includes(term));
+  const term = q.value.trim();
+  const hits = term ? targets.map((t) => [fuzzy(term, t[0]), t]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).map(([, t]) => t) : targets.slice(0, 15);
   active = Math.min(active, Math.max(hits.length - 1, 0));
   list.replaceChildren(...hits.map(([t, href, kind], i) => {
     const li = document.createElement('li');
     const a = document.createElement('a');
+    const run = typeof href === 'function' && href;
+    if (run) href = '#';
     a.href = href.startsWith('/') || href.startsWith('http') ? href : '#' + href;
     if (href.startsWith('http') || href.endsWith('.pdf')) { a.target = '_blank'; a.rel = 'noopener'; }
     a.innerHTML = '<span></span><small></small>';
     a.firstChild.textContent = t; a.lastChild.textContent = kind;
     if (i === active) a.classList.add('is-active');
-    a.addEventListener('click', () => dlg.close());
+    a.addEventListener('click', (e) => { dlg.close(); if (run) { e.preventDefault(); run(); } });
     li.append(a);
     return li;
   }));
@@ -138,7 +159,7 @@ q.addEventListener('keydown', (e) => {
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
 // --- instruments load on approach ---
-const demos = { gate: 'gate', guardian: 'guardian', 'proofpilot-lab': 'proofpilot', 'rrf-lab': 'rrf', 'drift-lab': 'drift', 'voice-lab': 'voice' };
+const demos = { gate: 'gate', guardian: 'guardian', 'proofpilot-lab': 'proofpilot', 'rrf-lab': 'rrf', 'drift-lab': 'drift', 'voice-lab': 'voice', 'stock-lab': 'stock' };
 const started = new Set();
 function start(el) {
   if (started.has(el.id)) return;
