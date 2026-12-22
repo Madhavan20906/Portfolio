@@ -2,6 +2,8 @@
 
 My portfolio: plain HTML, CSS and ES modules, served by GitHub Pages from the root of `main`. There is no build step. Every push to `main` goes live.
 
+Every path is relative, so the site works at the root of a domain or in a folder such as `/Portfolio/`. The absolute address appears only in the `<head>` of `index.html`, `404.html`, `sitemap.xml` and `robots.txt`.
+
 ## Where things are
 - `index.html`: all content, including the skills, projects and wires (`data-uses`) of the job matcher
 - `assets/js/hero.js`: the name in the hero, a nine-node cluster you can crash

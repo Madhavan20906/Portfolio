@@ -4,9 +4,9 @@ let ready;
 export const COLORS = ['#FF93CF', '#6CC9FF', '#FFA35C', '#B7A2FF', '#5FE3A1', '#FF7A66', '#4FDCD6', '#93B0FF', '#EE8DF2'];
 export function loadRaft() {
   return (ready ??= (async () => {
-    await new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/assets/js/wasm_exec.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+    await new Promise((ok, no) => { const s = document.createElement('script'); s.src = new URL('wasm_exec.js', import.meta.url); s.onload = ok; s.onerror = no; document.head.append(s); });
     const go = new globalThis.Go();
-    const res = await fetch('/assets/cluster.wasm');
+    const res = await fetch(new URL('../cluster.wasm', import.meta.url));
     if (!res.ok) throw new Error('cluster.wasm ' + res.status);
     const { instance } = await WebAssembly.instantiate(await res.arrayBuffer(), go.importObject);
     go.run(instance);

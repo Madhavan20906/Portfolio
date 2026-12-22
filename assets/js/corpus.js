@@ -1,5 +1,5 @@
 // What the evidence map searches. Text is taken from the résumé or the project's README; keep it that way.
-const PDF = '/resume/Madhavan-P-Resume.pdf', GH = 'https://github.com/Madhavan20906/';
+const PDF = 'resume/Madhavan-P-Resume.pdf', GH = 'https://github.com/Madhavan20906/';
 const readme = (repo) => `${GH}${repo}/blob/main/README.md`;
 const cv = (p, t) => ({ p, t, src: 'Résumé', href: PDF });
 const md = (p, t, name, repo) => ({ p, t, src: `${name} README`, href: readme(repo) });

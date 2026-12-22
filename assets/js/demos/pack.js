@@ -2,7 +2,7 @@
 // Block sizes 8, 16 and 32 give exactly the figures published in results/kv_waste-n1.json.
 export default async function init(root) {
   const $ = (k) => root.querySelector(`[data-k="${k}"]`), cv = root.querySelector('canvas'), g = cv.getContext('2d');
-  const T = await (await fetch('/assets/data/trace.json')).json();
+  const T = await (await fetch(new URL('../../data/trace.json', import.meta.url))).json();
   const SIZES = [2048, 1024, 512, 256, 128, 64, 32, 16, 8], SLOTS = 32 * 2048, CELL = 8;
   const waste = (bs) => { let u = 0, r = 0; for (const t of T) { u += t; r += Math.ceil(t / bs) * bs; } return 100 * (r - u) / r; };
   function layout(bs) { const a = new Float32Array(SLOTS / CELL).fill(-1); let at = 0, n = 0; for (const t of T) { const r = Math.ceil(t / bs) * bs; if (at + r > SLOTS) break; for (let i = 0; i < r / CELL; i++) a[at / CELL + i] = i * CELL < t ? 1 + n % 2 : 0; at += r; n++; } return [a, n]; }

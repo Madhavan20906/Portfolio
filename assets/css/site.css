@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Archivo";
-  src: url("/assets/fonts/archivo.woff2") format("woff2-variations"), url("/assets/fonts/archivo.woff2") format("woff2");
+  src: url("../fonts/archivo.woff2") format("woff2-variations"), url("../fonts/archivo.woff2") format("woff2");
   font-weight: 100 900; font-stretch: 62% 125%;
   font-display: block; /* preloaded; the one-line name and hero layout depend on its condensed widths, so swapping in late shifts the page */
 }
@@ -10,7 +10,7 @@
 /* same width as Archivo, so text does not re-wrap when the font arrives */
 @font-face { font-family: "Archivo Fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 96%; }
 
-@font-face { font-family: "Poster"; src: url("/assets/fonts/poster.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Poster"; src: url("../fonts/poster.woff2") format("woff2"); font-weight: 900; font-display: swap; }
 
 :root {
   /* a quiet white page in black ink. Colour belongs to whatever is alive: the leader, the open project, the match. */

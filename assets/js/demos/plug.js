@@ -2,7 +2,7 @@
 // number of file-system operations. Recorded by _src/plug.rs; nothing is simulated here.
 export default async function init(root) {
   const $ = (k) => root.querySelector(`[data-p="${k}"]`), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const D = await (await fetch('/assets/data/plug.json')).json();
+  const D = await (await fetch(new URL('../../data/plug.json', import.meta.url))).json();
   let timer = 0, op = 0, busy = false; const tried = { fsync: new Map(), none: new Map() };
   const mode = () => ($('sync').checked ? 'fsync' : 'none');
   const draw = (k, open, gone = 0) => { let h = ''; for (let i = 1; i <= k; i++) h += `<i class="s">${i}</i>`; if (open) h += `<i>${k + 1}</i>`; for (let i = 1; i <= gone; i++) h += `<i class="x">${k + i}</i>`; $('grid').innerHTML = h; };

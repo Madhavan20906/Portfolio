@@ -140,7 +140,7 @@ $('[data-ask-form]').addEventListener('submit', (e) => { e.preventDefault(); run
 $('[data-clear]').addEventListener('click', () => { ask(''); box.focus(); });
 examples.forEach((b) => b.addEventListener('click', () => ask(b.dataset.example)));
 share.addEventListener('click', async () => {
-  const url = `${location.origin}/?q=${encodeURIComponent(box.value.trim())}`;
+  const url = `${location.origin}${location.pathname}?q=${encodeURIComponent(box.value.trim())}`;
   try { await navigator.clipboard.writeText(url); share.textContent = 'Link copied'; } catch { share.textContent = 'Copy failed'; }
   setTimeout(() => { share.textContent = 'Copy link to this answer'; }, 1600);
 });

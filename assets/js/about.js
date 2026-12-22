@@ -10,6 +10,6 @@ export default function init(root, toast) {
     words.textContent = `${text().split(/\s+/).length} words`;
   }
   dial.addEventListener('input', () => set(+dial.value)); stops.forEach((s) => s.addEventListener('click', () => set(+s.dataset.stop)));
-  root.querySelector('[data-copy-bio]').addEventListener('click', async () => { try { await navigator.clipboard.writeText(`Madhavan P\n${text()}\nhttps://madhavan20906.github.io/`); toast('Summary copied'); } catch { toast('Copy failed. Select the text instead.'); } });
+  root.querySelector('[data-copy-bio]').addEventListener('click', async () => { try { await navigator.clipboard.writeText(`Madhavan P\n${text()}\n${location.origin}${location.pathname}`); toast('Summary copied'); } catch { toast('Copy failed. Select the text instead.'); } });
   set(2, true);
 }

@@ -86,7 +86,7 @@ const targets = [
 ...$$('.bench').map((p) => [$('.row__name', p).textContent, p.id, 'project']),
   ['Profile summary', 'about', 'section'], ['Break this page', () => setBreaking(!isBreaking()), 'action'], ['Experience', 'experience', 'section'],
   ['Match a job', 'map', 'section'], ['Recognition', 'recognition', 'section'], ['Contact', 'contact', 'section'],
-  ['Resume (PDF)', '/resume/Madhavan-P-Resume.pdf', 'file'], ['GitHub profile', 'https://github.com/Madhavan20906', 'link'],
+  ['Resume (PDF)', 'resume/Madhavan-P-Resume.pdf', 'file'], ['GitHub profile', 'https://github.com/Madhavan20906', 'link'],
   ['Copy email address', () => $('[data-copy]').click(), 'action'], ['Keyboard shortcuts', () => $('[data-keys]').showModal(), 'action'],
   ...$$('#map [data-uses]').map((b) => [b.textContent, () => { ask(b.textContent); $('#map').scrollIntoView(); }, 'skill']),
 ];
@@ -101,7 +101,7 @@ function renderPalette() {
     const a = document.createElement('a');
     const run = typeof href === 'function' && href;
     if (run) href = '#';
-    a.href = href.startsWith('/') || href.startsWith('http') ? href : '#' + href;
+    a.href = href.endsWith('.pdf') || href.startsWith('http') ? href : '#' + href;
     if (href.startsWith('http') || href.endsWith('.pdf')) { a.target = '_blank'; a.rel = 'noopener'; }
     a.innerHTML = '<span></span><small></small>';
     a.firstChild.textContent = t; a.lastChild.textContent = kind;

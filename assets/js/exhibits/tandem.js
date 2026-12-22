@@ -2,7 +2,7 @@
 // The deadline each task type unlocks at was computed with the repo's own compilePolicy().
 import { h, say, range, canvas, INK, loop, calm } from './kit.js';
 export default async function (root) {
-  const tasks = (await (await fetch('/assets/data/deadline.json')).json()).map(([type, len, unlock, lp, cp, lms, cms]) => ({ type, len, unlock, lp, cp, lms, cms, x: 0, y: 0, tx: 0, ty: 0 }));
+  const tasks = (await (await fetch(new URL('../../data/deadline.json', import.meta.url))).json()).map(([type, len, unlock, lp, cp, lms, cms]) => ({ type, len, unlock, lp, cp, lms, cms, x: 0, y: 0, tx: 0, ty: 0 }));
   const cv = canvas('93 tasks, each a square, sitting on the laptop or in the cloud', () => { place(); tasks.forEach((t) => { t.x = t.tx; t.y = t.ty; }); draw(); }, 'fly__cv');
   const dev = h('b'), pass = h('b'), wait = h('b'), note = say(); let sec = 8;
   const local = (t) => t.unlock && sec * 1000 >= t.unlock && t.lp;

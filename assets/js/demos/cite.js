@@ -12,7 +12,7 @@ const link = (doi, t) => { const a = document.createElement('a'); a.href = `http
 const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 export default async function init(root) {
-  const $ = (k) => root.querySelector(`[data-v="${k}"]`), all = await (await fetch('/assets/data/cites.json')).json();
+  const $ = (k) => root.querySelector(`[data-v="${k}"]`), all = await (await fetch(new URL('../../data/cites.json', import.meta.url))).json();
   let deck, i, score;
   const show = () => { $('text').textContent = deck[i].t; $('stamp').hidden = true; $('real').hidden = $('fake').hidden = false; $('next').hidden = true; $('n').textContent = `${i + 1} of ${deck.length}`; };
   const deal = () => { deck = mix([...mix(all.filter((c) => c.real)).slice(0, 4), ...all.filter((c) => !c.real)]); i = 0; score = 0; show(); $('say').textContent = 'Some of these papers were invented. Which ones?'; };
