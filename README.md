@@ -3,23 +3,25 @@
 My portfolio: plain HTML, CSS and ES modules, served by GitHub Pages from the root of `main`. There is no build step. Every push to `main` goes live.
 
 ## Where things are
-- `index.html`: all content
+- `index.html`: all content, including the skills, projects and wires (`data-uses`) of the evidence map
 - `assets/css/site.css`: design tokens first, then components
-- `assets/js/main.js`: navigation, search, skills, loading of live panels
-- `assets/js/explore.js`: project strips, engineer view, project rail, keyboard shortcuts
+- `assets/js/corpus.js`: the statements the map searches, how each skill is spelled in job descriptions, and common tools that are not on the résumé
+- `assets/js/retrieve.js`: BM25, trigram matching and reciprocal rank fusion
+- `assets/js/map.js`: the evidence map
+- `assets/js/explore.js`: the project workbench and keyboard shortcuts
 - `assets/js/demos/`: one file per live panel, each running that project's real rule or demo data
 
 ## Colour
-Each project owns one light colour family, set by `data-c="project-id"`: `--tint` (ground), `--tint-2` (bars, selected states), `--line` (borders) and `--stamp` (titles and links). No fills darker than `--stamp`. Text pairs must stay at 4.5:1 or better.
+One light family. Amber (`--match`) only ever means "this matched". Text pairs stay at 4.5:1 or better.
 
 ## Add a project
-1. Add its four colours in `site.css` next to the other `[data-c]` rules.
-2. In `index.html`, copy an `<article class="bench">`, a `.strip`, a `.rail` link and a `.spread` item, and change the id and `data-c`.
-3. Add its name to `names` and `targets` in `main.js`, and its id to the skills that use it.
+1. In `index.html`, add an `<article class="bench">`, a `.picker` link and a `data-node` button, and add the id to `data-uses` on each skill it uses.
+2. Add its statements to `corpus.js`, quoted from the résumé or README, and update the statement count in `index.html`.
+3. Give it a `.codebit`: a short excerpt copied exactly from the public repo, linked to its commit and lines.
 4. For a live panel, add `assets/js/demos/<name>.js` and register it in `demos` in `main.js`.
 
 ## Check
 ```
-node _scripts/logic.test.mjs   # the rules behind the live panels
+node _scripts/logic.test.mjs   # search, job matching and the rules behind the live panels
 node _scripts/check.mjs        # anchors, images, links (--offline skips links)
 ```

@@ -2,7 +2,8 @@
 // Each instrument's code loads only when it nears the viewport.
 
 import { fuzzy } from './util.js';
-import { setView, shortcuts, filterStrips } from './explore.js';
+import { shortcuts } from './explore.js';
+import { ask } from './map.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -76,32 +77,6 @@ $$('[role="tablist"]').forEach((list) => {
   });
 });
 
-// --- skills: which projects use this? ---
-const names = { sentinelmesh: 'SentinelMesh', 'grant-guardian': 'Grant Guardian', proofpilot: 'ProofPilot', copilot: 'Enterprise AI OS Copilot', aimlp: 'AIMLP', voice: 'Hybrid voice assistant', stockbot: 'StockBot', experience: 'Internship work' };
-const skillsOut = $('[data-skills-out]');
-const segs = $$('[data-seg]');
-const chips = $$('[data-skills] .chip');
-let picked = null;
-function showSkill(chip) {
-  const ids = chip ? chip.dataset.uses.split(',').filter(Boolean) : [];
-  segs.forEach((s) => { const on = ids.includes(s.dataset.seg); s.classList.toggle('is-on', on); s.firstChild.tabIndex = on ? 0 : -1; });
-  const shown = ids.filter((id) => id !== 'experience').map((id) => names[id]);
-  if (ids.includes('experience')) shown.push('internship work');
-  skillsOut.textContent = !chip ? 'Choose a skill to see where I used it.'
-    : shown.length ? `${chip.textContent}: ${shown.join(', ')}.` : `${chip.textContent}: on my resume, but not used by a project shown here.`;
-}
-function pickSkill(chip) {
-  picked = chip;
-  chips.forEach((c) => c.setAttribute('aria-pressed', c === chip));
-  showSkill(chip);
-}
-chips.forEach((chip) => {
-  chip.addEventListener('click', () => pickSkill(chip === picked ? null : chip));
-  chip.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showSkill(chip); });
-  chip.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') showSkill(picked); });
-});
-chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
-
 // --- command palette: jump anywhere from the keyboard ---
 const dlg = $('[data-palette]');
 const q = $('[data-palette-q]');
@@ -110,14 +85,12 @@ const targets = [
   ['Try the access policy', 'gate', 'demo'], ['SentinelMesh', 'sentinelmesh', 'project'], ['Grant Guardian', 'grant-guardian', 'project'],
   ['ProofPilot', 'proofpilot', 'project'], ['Enterprise AI OS Copilot', 'copilot', 'project'], ['AIMLP', 'aimlp', 'internship'],
   ['Hybrid voice assistant', 'voice', 'internship'], ['StockBot', 'stockbot', 'internship'], ['Experience', 'experience', 'section'],
-  ['Overview', 'overview', 'section'], ['Skills', 'skills', 'section'], ['Recognition', 'recognition', 'section'], ['Contact', 'contact', 'section'],
+  ['Evidence map', 'map', 'section'], ['Recognition', 'recognition', 'section'], ['Contact', 'contact', 'section'],
   ['Resume (PDF)', '/resume/Madhavan-P-Resume.pdf', 'file'], ['GitHub profile', 'https://github.com/Madhavan20906', 'link'],
-  ['Engineer view', () => setView('engineer', toast), 'view'], ['Quick view', () => setView('quick', toast), 'view'],
   ['Copy email address', () => $('[data-copy]').click(), 'action'], ['Keyboard shortcuts', () => $('[data-keys]').showModal(), 'action'],
-  ...$$('[data-filter]').filter((f) => f.dataset.filter).map((f) => [`Show projects: ${f.textContent}`, () => { filterStrips(f.dataset.filter); $('#overview').scrollIntoView(); }, 'filter']),
-  ...chips.map((c) => [c.textContent, () => { pickSkill(c); $('#skills').scrollIntoView(); }, 'skill']),
+  ...$$('#map [data-uses]').map((b) => [b.textContent, () => { ask(b.textContent); $('#map').scrollIntoView(); }, 'skill']),
 ];
-shortcuts(toast);
+shortcuts();
 let active = 0;
 function renderPalette() {
   const term = q.value.trim();
@@ -176,7 +149,7 @@ const instruments = Object.keys(demos).map((id) => document.getElementById(id)).
 // start any instrument that is near the viewport or already scrolled past
 // (a jump or a fast fling can skip straight over one, which an observer would miss)
 function checkInstruments() {
-  for (const el of instruments) if (!started.has(el.id) && el.getBoundingClientRect().top < innerHeight + 400) start(el);
+  for (const el of instruments) if (!started.has(el.id) && !el.closest('[hidden]') && el.getBoundingClientRect().top < innerHeight + 400) start(el);
 }
 
 requestAnimationFrame(checkInstruments); // after first layout, not forcing one during script
@@ -186,7 +159,7 @@ requestAnimationFrame(checkInstruments); // after first layout, not forcing one 
 let anchorHeld = !!location.hash;
 function realign() {
   const t = anchorHeld && document.getElementById(location.hash.slice(1));
-  if (t) t.scrollIntoView({ block: 'start', behavior: 'instant' });
+  if (t && !t.matches('.bench')) t.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 addEventListener('hashchange', () => { anchorHeld = true; checkInstruments(); });
 ['wheel', 'touchstart', 'pointerdown'].forEach((t) => addEventListener(t, () => { anchorHeld = false; }, { passive: true }));
