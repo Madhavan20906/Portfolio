@@ -10,6 +10,14 @@ body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 
 h1 { margin: 0; font: 900 clamp(8rem, 36vw, 26rem)/.78 Impact, "Arial Narrow", sans-serif; } p { margin: 0; }
 a { display: inline-block; background: #0A0A0C; color: #fff; padding: 12px 20px; font-size: 1.125rem; text-decoration: none; } a:focus-visible { outline: 3px solid #0A0A0C; outline-offset: 3px; }
 </style>
+<script>
+// Old links start with /Portfolio/. If the site has moved to the root, drop that part and carry on.
+const old = location.pathname.match(/^\/portfolio(\/.*)?$/i);
+if (old) fetch('/Portfolio/favicon.svg', { method: 'HEAD' }).then((r) => {
+  if (!r.ok) location.replace((old[1] || '/') + location.search + location.hash);
+  else if (!location.pathname.startsWith('/Portfolio/')) location.replace('/Portfolio' + (old[1] || '/') + location.search + location.hash);
+}).catch(() => {});
+</script>
 </head>
 <body>
 <h1>404</h1>
